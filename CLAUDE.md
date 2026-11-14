@@ -212,8 +212,9 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
     si les tocaba a las negras. ~15 min para 100 problemas; misma semilla,
     mismo banco.
   - **Jugar con papá** (tarjeta en Práctica, `js/ajedrez-duo.js`): dos
-    jugadores en el mismo aparato (se pasan la tablet; deshacer y dar vuelta
-    el tablero) o **en línea** con un código de 4 números. El servidor solo
+    jugadores en el mismo aparato (antes elige ella su color —blancas, negras
+    o a la suerte—; sus piezas quedan abajo y el árbitro dice «Tu turno» o
+    «Turno de papá»; se pasan la tablet; deshacer y dar vuelta el tablero) o **en línea** con un código de 4 números. El servidor solo
     es cartero: guarda las jugadas en orden (`e2e4`, `e7e8q`), revisa turno,
     número de jugada y la clave secreta de cada color; las reglas las valida
     el motor en cada navegador. Se sondea cada 1,5 s. La partida en curso

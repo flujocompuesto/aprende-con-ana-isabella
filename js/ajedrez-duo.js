@@ -97,21 +97,44 @@ function movsDeTextos(textos) {
 
 // ================= En el mismo aparato =================
 
+// Antes de empezar: ¿con qué color juega ella? (papá juega con el otro)
 function abrirDuoLocal() {
   mostrarPantalla(pantallaLeccion);
   tituloEl.textContent = "👨‍👧 Partida en este aparato";
   puntosPasosEl.innerHTML = "";
   modoSuelto = null;
-  prepararPaso({ tipo: "nada", fen: A.INICIAL, texto: "Juegan dos personas en el mismo aparato: se turnan para mover. Empiezan las <strong>blancas</strong>. Si quieren, den vuelta el tablero en cada turno 🔄." });
-  duo = { modo: "local", historial: [], movs: [] };
+  prepararPaso({ tipo: "nada", fen: A.INICIAL, texto: "Juegan dos personas en el mismo aparato y se turnan para mover. ¿Con qué piezas juegas <strong>tú</strong>? Las <strong>blancas</strong> empiezan." });
+  duo = null;
+  CapiRival.mostrar(null, "¡Hoy yo soy la árbitra! 🍊");
+  panelEl.innerHTML = '<div class="opciones" id="colores-duo"></div>';
+  const caja = document.getElementById("colores-duo");
+  [
+    { t: "⚪ Blancas (empiezo yo)", color: "w" },
+    { t: "⚫ Negras (empieza papá)", color: "b" },
+    { t: "🎲 Que decida la suerte", color: "azar" },
+  ].forEach((c) => {
+    const boton = document.createElement("button");
+    boton.className = "opcion";
+    boton.textContent = c.t;
+    boton.addEventListener("click", () => jugarDuoLocal(c.color === "azar" ? (Math.random() < 0.5 ? "w" : "b") : c.color));
+    caja.appendChild(boton);
+  });
+}
+
+function jugarDuoLocal(miColor) {
+  prepararPaso({ tipo: "nada", fen: A.INICIAL, texto: `Juegas con las <strong>${COLOR[miColor]}</strong> ${miColor === "w" ? "⚪" : "⚫"} y papá con las ${COLOR[miColor === "w" ? "b" : "w"]}. Se pasan el aparato en cada turno. Si quieren, den vuelta el tablero 🔄.` });
+  duo = { modo: "local", historial: [], movs: [], miColor };
+  // Sus piezas quedan abajo.
+  volteado = miColor === "b";
   panelDuo();
-  CapiRival.mostrar(null, "¡Hoy yo soy la árbitra! Empiezan las blancas 🍊");
+  CapiRival.mostrar(null, miColor === "w" ? "¡Empiezas tú con las blancas! 🍊" : "¡Empieza papá con las blancas! 🍊");
   const turnoLocal = () => {
     colorJugador = pos.turno;
     const sit = A.situacion(pos, pos.turno);
-    if (sit === "mate") estadoDuo(`¡Jaque mate! Ganan las ${COLOR[pos.turno === "w" ? "b" : "w"]} 🏆`);
+    const gano = pos.turno === "w" ? "b" : "w";
+    if (sit === "mate") estadoDuo(gano === miColor ? "¡Jaque mate! Ganaste 🏆" : "¡Jaque mate! Ganó papá 🏆");
     else if (sit === "ahogado" || sit === "tablas") estadoDuo("Empate 🤝");
-    else estadoDuo(`Turno de las <strong>${COLOR[pos.turno]}</strong> ${pos.turno === "w" ? "⚪" : "⚫"}${sit === "jaque" ? " · ⚠️ ¡en jaque!" : ""}`);
+    else estadoDuo(`${pos.turno === miColor ? "Tu turno" : "Turno de papá"}: <strong>${COLOR[pos.turno]}</strong> ${pos.turno === "w" ? "⚪" : "⚫"}${sit === "jaque" ? " · ⚠️ ¡en jaque!" : ""}`);
   };
   alMover = (m) => {
     const antes = pos;
@@ -122,7 +145,7 @@ function abrirDuoLocal() {
     arbitra(antes, m, pos);
     turnoLocal();
     const sit = A.situacion(pos, pos.turno);
-    if (sit === "mate") finDuo(`¡Jaque mate! 🏆 Ganan las ${COLOR[A.colorDe(m.pieza)]}.`);
+    if (sit === "mate") finDuo(A.colorDe(m.pieza) === miColor ? "¡Jaque mate! 🏆 ¡Le ganaste a papá!" : "¡Jaque mate! 🏆 Esta vez ganó papá. ¿La revancha?");
     else if (sit === "ahogado" || sit === "tablas") finDuo("¡Empate! 🤝");
   };
   agregarBoton("🔄 Dar vuelta el tablero", "siguiente", () => {
@@ -197,6 +220,7 @@ function abrirEnLinea() {
         <div class="botones-dia">
           <button class="boton siguiente" data-a="crear-w">⚪ Juego con blancas</button>
           <button class="boton siguiente" data-a="crear-b">⚫ Juego con negras</button>
+          <button class="boton siguiente" data-a="crear-azar">🎲 A la suerte</button>
         </div>
       </div>
       <div class="caja-en-linea">
@@ -212,6 +236,7 @@ function abrirEnLinea() {
   enLinea("volver", () => entrarAPartida(guardada));
   enLinea("crear-w", () => crearPartida("w"));
   enLinea("crear-b", () => crearPartida("b"));
+  enLinea("crear-azar", () => crearPartida(Math.random() < 0.5 ? "w" : "b"));
   enLinea("unirse", unirse);
   panelEl.querySelector("#codigo-partida").addEventListener("keydown", (e) => e.key === "Enter" && unirse());
 }
