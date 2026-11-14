@@ -194,6 +194,11 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
     menos (`Finales.caja`), festeja el ahogado y llora si el peón corona.
     En los demás pasos queda oculta (`prepararPaso` la esconde) y las
     reacciones no hacen nada.
+  - **Elegir color** (nov-2026): antes de cada partida contra Capi (también
+    el reto de la experta) elige ⚪ blancas, ⚫ negras o 🎲 a la suerte
+    (`elegirColor`). Con negras el tablero se da vuelta y Capi abre
+    (`turnoCapi`). `colorNina` dice con qué color juega ella; `prepararPaso`
+    lo vuelve a "w", así que los capítulos siguen siendo con blancas.
   - **"¿Dónde me equivoqué?"**: al terminar una partida, revisa cada jugada a
     2 jugadas (`Busqueda.valorarJugadas`) y muestra hasta 3 momentos donde
     perdió 2+ puntos o dejó pasar un mate; en cada uno busca una jugada mejor.

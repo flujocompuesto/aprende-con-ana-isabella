@@ -436,6 +436,7 @@ let alTocar = null; // pasos donde tocar una casilla hace otra cosa
 let casillasError = new Set(); // la jugada equivocada que se revisa
 let volteado = false; // tablero visto desde las negras
 let colorJugador = "w"; // qué piezas se pueden tocar (en las partidas entre dos, cambia)
+let colorNina = "w"; // con qué color juega ella las partidas contra Capi (las elige antes de empezar)
 let termometro = false; // muestra cuánto controla el centro cada color (js/ajedrez-centro.js)
 // Problema del día / práctica / revisión: fuera de los capítulos. Si existe,
 // mostrarSiguiente() le avisa a él en vez de pasar al siguiente paso.
@@ -616,12 +617,13 @@ function pintarTermometro() {
     caja.className = "termometro";
     panelEl.prepend(caja);
   }
-  const tu = Centro.control(pos, "w");
-  const capi = Centro.control(pos, "b");
+  const tu = Centro.control(pos, colorNina);
+  const capi = Centro.control(pos, colorNina === "w" ? "b" : "w");
   const tope = Math.max(tu, capi, 4);
   const fila = (nombre, n, clase) =>
     `<div class="fila-termo"><span>${nombre}</span><span class="barra-termo"><span class="relleno-termo ${clase}" style="width:${(n / tope) * 100}%"></span></span><b>${n}</b></div>`;
-  caja.innerHTML = `<strong>🌡️ Termómetro del centro</strong>${fila("⚪ Tú", tu, "blanco")}${fila("⚫ Capi", capi, "negro")}`;
+  const [yo, ella] = colorNina === "w" ? ["⚪", "⚫"] : ["⚫", "⚪"];
+  caja.innerHTML = `<strong>🌡️ Termómetro del centro</strong>${fila(`${yo} Tú`, tu, colorNina === "w" ? "blanco" : "negro")}${fila(`${ella} Capi`, capi, colorNina === "w" ? "negro" : "blanco")}`;
 }
 
 function tocarCasilla(i) {
@@ -657,7 +659,7 @@ function tocarCasilla(i) {
 // Aplica un movimiento. En los ejercicios las negras no juegan, así que el turno vuelve a las blancas.
 function aplicar(m, mantenerTurno = false) {
   pos = A.mover(pos, m);
-  if (mantenerTurno) pos = { ...pos, turno: "w" };
+  if (mantenerTurno) pos = { ...pos, turno: A.colorDe(m.pieza) };
   ultimo = { desde: m.desde, hasta: m.hasta };
   seleccion = null;
   destinos = [];
@@ -715,6 +717,7 @@ function prepararPaso(paso) {
   CapiRival.ocultar();
   volteado = false;
   colorJugador = "w";
+  colorNina = "w";
   termometro = !!paso.termometro;
   tableroEl.classList.remove("sin-coordenadas");
   casillasError = new Set();
@@ -1537,7 +1540,7 @@ const PASOS = {
 
   partida(paso) {
     rivalFijo = paso.rival || null;
-    if (rivalFijo) empezarPartida(rivalFijo);
+    if (rivalFijo) elegirColor(rivalFijo);
     else elegirRival();
   },
 };
@@ -1699,14 +1702,44 @@ function elegirRival() {
     const boton = document.createElement("button");
     boton.className = "opcion";
     boton.textContent = r.t;
-    boton.addEventListener("click", () => empezarPartida(r.rival));
+    boton.addEventListener("click", () => elegirColor(r.rival));
     rivales.appendChild(boton);
   });
 }
 
-function empezarPartida(quien) {
+// Antes de cada partida: ¿blancas, negras o a la suerte?
+function elegirColor(quien) {
+  pos = A.desdeFEN(A.INICIAL);
+  colorNina = "w";
+  volteado = false;
+  textoEl.innerHTML = `¿Con qué piezas quieres jugar contra <strong>${RIVALES[quien]}</strong>? Las <strong>blancas</strong> empiezan.`;
+  CapiRival.mostrar(quien);
+  accionesEl.innerHTML = "";
+  panelEl.innerHTML = '<div class="opciones" id="colores"></div>';
+  const colores = document.getElementById("colores");
+  [
+    { t: "⚪ Blancas (empiezo yo)", color: "w" },
+    { t: "⚫ Negras (empieza Capi)", color: "b" },
+    { t: "🎲 Que decida la suerte", color: "azar" },
+  ].forEach((c) => {
+    const boton = document.createElement("button");
+    boton.className = "opcion";
+    boton.textContent = c.t;
+    boton.addEventListener("click", () => empezarPartida(quien, c.color === "azar" ? (Math.random() < 0.5 ? "w" : "b") : c.color));
+    colores.appendChild(boton);
+  });
+  pintarTablero();
+}
+
+const rivalDe = (color) => (color === "w" ? "b" : "w");
+const NOMBRE_COLOR = { w: "blancas", b: "negras" };
+
+function empezarPartida(quien, color = "w") {
   sesion++;
   rival = quien;
+  colorNina = color;
+  colorJugador = color;
+  volteado = color === "b";
   pos = A.desdeFEN(A.INICIAL);
   historial = [];
   capturadas = { w: [], b: [] };
@@ -1715,7 +1748,7 @@ function empezarPartida(quien) {
   ultimo = null;
   marcas = new Set();
   bloqueado = false;
-  textoEl.innerHTML = `Juegas con las <strong>blancas</strong> contra <strong>${RIVALES[rival]}</strong>. ¡Buena suerte!`;
+  textoEl.innerHTML = `Juegas con las <strong>${NOMBRE_COLOR[color]}</strong> contra <strong>${RIVALES[rival]}</strong>. ${color === "w" ? "¡Empiezas tú!" : "Empieza Capi con las blancas."} ¡Buena suerte!`;
   CapiRival.mostrar(rival);
   panelEl.innerHTML = `
     <p id="estado-partida" class="estado-partida"></p>
@@ -1733,14 +1766,16 @@ function empezarPartida(quien) {
     bloqueado = false;
     accionesEl.innerHTML = "";
     mensaje("");
-    if (rivalFijo) empezarPartida(rivalFijo);
+    if (rivalFijo) elegirColor(rivalFijo);
     else elegirRival();
     pintarTablero();
   });
-  alMover = jugarBlancas;
+  alMover = jugarNina;
   mensaje("");
   actualizarEstado();
   pintarTablero();
+  // Con negras, Capi abre la partida.
+  if (color === "b") turnoCapi(0);
 }
 
 function piezasHTML(lista) {
@@ -1751,41 +1786,49 @@ function actualizarEstado(texto) {
   const estado = document.getElementById("estado-partida");
   if (!estado) return;
   if (texto) estado.textContent = texto;
-  else if (A.enJaque(pos, "w")) estado.textContent = "⚠️ ¡Jaque! Salva a tu rey.";
-  else estado.textContent = "Tu turno ⚪ Toca una pieza blanca.";
-  document.getElementById("comidas-blancas").innerHTML = piezasHTML(capturadas.w);
-  document.getElementById("comidas-negras").innerHTML = piezasHTML(capturadas.b);
+  else if (A.enJaque(pos, colorNina)) estado.textContent = "⚠️ ¡Jaque! Salva a tu rey.";
+  else estado.textContent = colorNina === "w" ? "Tu turno ⚪ Toca una pieza blanca." : "Tu turno ⚫ Toca una pieza negra.";
+  // "Comiste" son las piezas que comió ella; "Te comieron", las que comió Capi.
+  document.getElementById("comidas-blancas").innerHTML = piezasHTML(capturadas[colorNina]);
+  document.getElementById("comidas-negras").innerHTML = piezasHTML(capturadas[rivalDe(colorNina)]);
 }
 
-function jugarBlancas(m) {
+// La jugada de ella (con blancas o con negras) y después la de Capi.
+function jugarNina(m) {
   historial.push({ pos, capturadas: { w: [...capturadas.w], b: [...capturadas.b] }, ultimo, jugadasHechas });
   registro.push({ antes: pos, m, respuesta: null });
-  if (m.captura) capturadas.w.push(m.captura);
+  if (m.captura) capturadas[colorNina].push(m.captura);
   marcas = new Set();
   mensaje("");
   aplicar(m);
   jugadasHechas++;
   if (revisarFin()) return;
-  bloqueado = true;
-  actualizarEstado("Capi está pensando… 🤔");
   // Capi hace una mueca si le comen algo o le dan jaque; si no, se pone a pensar.
   let mueca = 0;
   if (m.captura) mueca = CapiRival.reaccionar("comida", { tipo: A.tipoDe(m.captura) });
-  else if (A.enJaque(pos, "b")) mueca = CapiRival.reaccionar("jaque");
+  else if (A.enJaque(pos, rivalDe(colorNina))) mueca = CapiRival.reaccionar("jaque");
   else CapiRival.reaccionar("pensando");
+  turnoCapi(mueca);
+}
+
+// Capi mueve con el color que no eligió ella (espera a que termine la mueca).
+function turnoCapi(mueca) {
+  const colorCapi = rivalDe(colorNina);
+  bloqueado = true;
+  actualizarEstado("Capi está pensando… 🤔");
   const s = sesion;
   setTimeout(() => {
     if (s !== sesion) return;
-    const respuesta = rival === "experta" ? elegirJugadaExperta(pos, "b") : elegirJugada(pos, "b", rival === "lista");
-    registro[registro.length - 1].respuesta = respuesta;
-    if (respuesta.captura) capturadas.b.push(respuesta.captura);
+    const respuesta = rival === "experta" ? elegirJugadaExperta(pos, colorCapi) : elegirJugada(pos, colorCapi, rival === "lista");
+    if (registro.length) registro[registro.length - 1].respuesta = respuesta;
+    if (respuesta.captura) capturadas[colorCapi].push(respuesta.captura);
     aplicar(respuesta);
     jugadasHechas++;
     bloqueado = false;
     if (revisarFin()) return;
     actualizarEstado();
     if (respuesta.captura) CapiRival.reaccionar("come", { tipo: A.tipoDe(respuesta.captura) });
-    else if (A.enJaque(pos, "w")) CapiRival.reaccionar("daJaque");
+    else if (A.enJaque(pos, colorNina)) CapiRival.reaccionar("daJaque");
     else CapiRival.reaccionar("turno");
   }, Math.max(650, mueca * 0.8));
 }
@@ -1797,7 +1840,7 @@ function revisarFin() {
   bloqueado = true;
   let estrellas;
   let texto;
-  if (sit === "mate" && pos.turno === "b") {
+  if (sit === "mate" && pos.turno !== colorNina) {
     estrellas = rival === "tranquila" ? 2 : 3;
     texto = rival === "experta" ? "¡JAQUE MATE! 🏆🎓 ¡Le ganaste a Capi experta!" : "¡JAQUE MATE! 🏆 ¡Le ganaste a Capi!";
     CapiRival.reaccionar("pierde");
@@ -1842,7 +1885,7 @@ function deshacer() {
 
 function ayuda() {
   if (bloqueado) return;
-  const m = elegirJugada(pos, "w", true);
+  const m = elegirJugada(pos, colorNina, true);
   if (!m) return;
   marcas = new Set([m.desde, m.hasta]);
   pintarTablero();
@@ -2112,7 +2155,7 @@ async function revisarPartida() {
     await new Promise((r) => setTimeout(r, 0));
     if (s !== sesion) return;
     const { antes, m, respuesta } = jugadas[i];
-    const valores = Busqueda.valorarJugadas(antes, "w", 2);
+    const valores = Busqueda.valorarJugadas(antes, A.colorDe(m.pieza), 2);
     const hecha = valores.find((v) => claveMovimiento(v.m) === claveMovimiento(m) && (!m.promocion || v.m.promocion === m.promocion));
     if (!hecha || !valores.length) continue;
     const mejor = valores[0];
@@ -2134,6 +2177,9 @@ async function revisarPartida() {
 function mostrarMomento(momentos, k) {
   const mo = momentos[k];
   sesion++;
+  // La partida pudo ser con negras: se mueve ese color y el tablero se ve desde su lado.
+  colorNina = colorJugador = A.colorDe(mo.m.pieza);
+  volteado = colorNina === "b";
   pos = mo.antes;
   ultimo = null;
   marcas = new Set();
