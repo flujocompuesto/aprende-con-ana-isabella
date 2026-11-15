@@ -28,8 +28,9 @@ con IA.** Ivan lo pidió explícitamente. Reglas:
   cabeza). `js/comun.js` la pone sola en el encabezado de cada página y la
   hace saltar al terminar una partida; una página puede evitarlo con
   `data-sin-mascota` en el `<header>`. En el ajedrez es la profe y también
-  la **rival** de las partidas (Capi tranquila / lista con lentes / experta
-  con birrete).
+  la **rival** de las partidas, en 4 niveles (ver «Niveles de Capi» abajo):
+  Noob con cáscara de huevo, Semi-Pro, Pro con lentes y Hacker con lentes
+  oscuros y unos y ceros.
 - Pie de página: "Hecho a mano por papá, para Ana Isabella."
 
 ## Stack técnico
@@ -156,7 +157,7 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
   clavada, descubierta: paso `tactica`), mates de campeona (mates difíciles,
   mate en 2), finales (mate con dama, con torre y la regla del cuadrado: paso
   `final`) y retos (coordenadas y notación: pasos `nombrar` y `coordenadas`;
-  Capi experta). Los capítulos con `requiere` se abren al terminar el que
+  Capi Hacker). Los capítulos con `requiere` se abren al terminar el que
   nombran. Progreso por capítulo, máximo 78 ⭐.
   - **Termómetro del centro** (`js/ajedrez-centro.js`, puro): cuánto
     controla cada color d4, e4, d5 y e5 (+1 por pieza que ataca o defiende
@@ -240,7 +241,17 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
     explica, conoce, explora, estrellas, pregunta, escapa, mate, mate2,
     tactica, final, nombrar, coordenadas, jugada, guion, partida, centro,
     batallaCentro) y la compu (`elegirJugada`, heurística de 1 jugada con azar; la
-    "tranquila" a veces no revisa si deja piezas colgando). La **experta**
+    "tranquila" a veces no revisa si deja piezas colgando).
+  - **Niveles de Capi** (15-nov-2026, nombres elegidos por Ana; `RIVALES` en
+    `js/ajedrez.js` y `NOMBRES` en `js/capi-rival.js`). En «Juega contra Capi»
+    elige entre 4, del más fácil al más difícil; `jugadaDeCapi(nivel, …)`
+    reparte. Las claves internas quedaron las viejas para no perder progreso:
+    `noob` (nueva: 4 de cada 10 jugadas al azar, el resto como la Semi-Pro
+    distraída y sin revisar piezas colgadas; igual ve los mates en 1) →
+    `tranquila` = **Semi-Pro** → `lista` = **Pro** → `experta` = **Hacker**
+    (la de 2 jugadas, también el capítulo «Reto: Capi Hacker», id `experta`).
+    Ganar da ⭐ / ⭐⭐ / ⭐⭐⭐ / ⭐⭐⭐. Simulado: cada nivel le gana al de abajo
+    15 de 20, 19 de 20 y 8 de 8. La **experta**
     (`elegirJugadaExperta`) mira 2 jugadas (la suya y la mejor respuesta) y
     al final la mejor captura que queda; ~30 ms por jugada y le gana casi
     siempre a la "lista". Los mates en 1 y en 2 se validan con el motor, no

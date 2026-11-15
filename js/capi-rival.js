@@ -122,29 +122,37 @@ const CapiRival = (() => {
     },
   };
 
-  // Accesorios según qué tan fuerte juega.
+  // Accesorios según el nivel: Noob 🐣 con la cáscara del huevo en la cabeza,
+  // Semi-Pro sin nada, Pro con lentes y Hacker con lentes oscuros de hacker
+  // y unos y ceros flotando.
   const LENTES = `<g fill="none" stroke="${TINTA}" stroke-width="3"><circle cx="74" cy="82" r="14" fill="#ffffff" fill-opacity="0.25"/><circle cx="126" cy="82" r="14" fill="#ffffff" fill-opacity="0.25"/><path d="M88 80 H112"/></g>`;
-  const BIRRETE = `
-    <g stroke="${TINTA}" stroke-width="3.5" stroke-linejoin="round">
-      <path d="M70 52 V40 Q100 50 130 40 V52 Q100 62 70 52 Z" fill="#3d3d4a"/>
-      <path d="M48 38 L100 20 L152 38 L100 56 Z" fill="#3d3d4a"/>
-      <path d="M100 38 L146 46 V64" fill="none" stroke="#f0b93b" stroke-width="3"/>
-      <circle cx="146" cy="66" r="4" fill="#f0b93b"/>
+
+  const LENTES_HACKER = `
+    <g stroke="${TINTA}" stroke-width="3" stroke-linejoin="round">
+      <path d="M52 72 H148 V84 Q148 96 134 96 H116 Q108 96 104 86 H96 Q92 96 84 96 H66 Q52 96 52 84 Z" fill="#17241c"/>
+      <path d="M60 78 H90 M110 78 H140" stroke="#39d353" stroke-width="2.5" stroke-linecap="round"/>
     </g>`;
+  const BITS = `<g class="bits" font-family="monospace" font-weight="700" font-size="15" fill="#2fa84f">
+      <text x="150" y="40">1</text><text x="164" y="58">0</text><text x="30" y="44">0</text><text x="16" y="62">1</text>
+    </g>`;
+  const CASCARA = `
+    <path d="M70 46 Q72 18 100 16 Q128 18 130 46 L122 39 L115 47 L107 39 L100 47 L93 39 L85 47 L78 39 Z"
+      fill="#fffaf0" stroke="${TINTA}" stroke-width="3.5" stroke-linejoin="round"/>`;
 
   function dibujo(cara, nivel) {
     const c = CARAS[cara] || CARAS.normal;
-    const lentes = (nivel === "lista" || nivel === "experta") && !c.sinLentes ? LENTES : "";
-    const sombrero = nivel === "experta" ? BIRRETE : "";
-    // La mandarina va encima del birrete (en la experta) o en la cabeza.
-    // (El corrimiento va en un grupo de afuera: la animación usa el transform de adentro.)
-    const mandarina = nivel === "experta" ? `<g transform="translate(0 -14)">${MANDARINA}</g>` : MANDARINA;
+    const lentes = c.sinLentes ? "" : nivel === "lista" ? LENTES : nivel === "experta" ? LENTES_HACKER : "";
+    const sombrero = nivel === "noob" ? CASCARA : "";
+    const extraNivel = nivel === "experta" ? BITS : "";
+    // Con la cáscara, la mandarina se sube un poco (el corrimiento va en un
+    // grupo de afuera: la animación usa el transform de adentro).
+    const mandarina = nivel === "noob" ? `<g transform="translate(0 -16)">${MANDARINA}</g>` : MANDARINA;
     return `<svg viewBox="-10 -16 220 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capi">
       ${CUERPO}
       ${c.mejillas || MEJILLAS}
       ${NARIZ}
       ${c.ojos}${c.cejas}${c.boca}
-      ${lentes}${sombrero}${mandarina}
+      ${lentes}${sombrero}${mandarina}${extraNivel}
       ${c.extra || ""}
     </svg>`;
   }
@@ -241,7 +249,7 @@ const CapiRival = (() => {
     }
   }
 
-  const NOMBRES = { tranquila: "Capi tranquila", lista: "Capi lista", experta: "Capi experta" };
+  const NOMBRES = { noob: "Capi Noob", tranquila: "Capi Semi-Pro", lista: "Capi Pro", experta: "Capi Hacker" };
 
   function mostrar(n, frase) {
     if (!caja) return;

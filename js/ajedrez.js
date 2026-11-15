@@ -183,7 +183,7 @@ const CAPITULOS = [
     pasos: [
       { tipo: "explica", fen: A.INICIAL, marcas: ["d4", "e4", "d5", "e5"], texto: "El plan para conquistar el centro:<ol><li>♟ Pon <strong>peones en el centro</strong> (e4 y d4).</li><li>🐴 Saca los <strong>caballos</strong> hacia el centro (f3 y c3), ¡no a la orilla!</li><li>📐 Saca los <strong>alfiles</strong> apuntando al centro.</li><li>🏰 Enroca para cuidar a tu rey.</li></ol>¡Y ojo, que no te coman las piezas!" },
       { tipo: "batallaCentro", jugadas: 6, rival: "tranquila", texto: "¡Batalla contra Capi! Cada una hace <strong>6 jugadas</strong>. Cuando hagas la sexta, gana la que tenga el <strong>termómetro del centro</strong> más alto. 🌡️" },
-      { tipo: "batallaCentro", jugadas: 6, rival: "lista", texto: "¡Revancha contra <strong>Capi lista</strong> 🤓! Esta vez ella también pelea por el centro… 6 jugadas, ¡a conquistarlo!" },
+      { tipo: "batallaCentro", jugadas: 6, rival: "lista", texto: "¡Revancha contra <strong>Capi Pro</strong> 🤓! Esta vez ella también pelea por el centro… 6 jugadas, ¡a conquistarlo!" },
     ],
   },
   // ---- Reglas especiales: comer al paso, coronar, el enroque y el rey, ahogado y tablas ----
@@ -399,9 +399,9 @@ const CAPITULOS = [
     ],
   },
   {
-    id: "experta", emoji: "🎓", titulo: "Reto: Capi experta", requiere: "partida",
+    id: "experta", emoji: "💻", titulo: "Reto: Capi Hacker", requiere: "partida",
     pasos: [
-      { tipo: "explica", fen: A.INICIAL, texto: "El último reto: <strong>Capi experta</strong>, con su birrete de graduada 🎓. Piensa <strong>2 jugadas adelante</strong>: casi nunca regala piezas y aprovecha las que tú dejes sueltas. Antes de cada jugada pregúntate: <em>¿qué me puede comer?</em> Ganarle vale ⭐⭐⭐ y empatar ⭐⭐." },
+      { tipo: "explica", fen: A.INICIAL, texto: "El último reto: <strong>Capi Hacker</strong>, con sus lentes de hacker 💻. Es el nivel más difícil: piensa <strong>2 jugadas adelante</strong>: casi nunca regala piezas y aprovecha las que tú dejes sueltas. Antes de cada jugada pregúntate: <em>¿qué me puede comer?</em> Ganarle vale ⭐⭐⭐ y empatar ⭐⭐." },
       { tipo: "partida", rival: "experta" },
     ],
   },
@@ -1548,7 +1548,10 @@ const PASOS = {
 // ---- Partida contra la compu ----
 
 const VALOR = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
-const RIVALES = { tranquila: "Capi tranquila", lista: "Capi lista", experta: "Capi experta" };
+// Los 4 niveles, del más fácil al más difícil (los nombres los eligió Ana).
+// Las claves internas quedaron de antes (tranquila, lista, experta) para no
+// perder el progreso guardado ni tocar los capítulos que las usan.
+const RIVALES = { noob: "Capi Noob", tranquila: "Capi Semi-Pro", lista: "Capi Pro", experta: "Capi Hacker" };
 let rival = "tranquila";
 let rivalFijo = null; // el capítulo del reto juega siempre contra la experta
 // Cada jugada de la niña: la posición antes, su jugada y la respuesta de la compu.
@@ -1582,10 +1585,11 @@ function riesgo(p, color) {
   return peor;
 }
 
-// Jugada de la compu (o sugerencia de ayuda). "lista" juega con más cuidado.
-function elegirJugada(p, color, lista) {
+// Jugada de la compu (o sugerencia de ayuda). "lista" juega con más cuidado;
+// "novata" (Capi Noob) nunca revisa si deja piezas colgando y se distrae más.
+function elegirJugada(p, color, lista, novata = false) {
   const rival = color === "w" ? "b" : "w";
-  const cuidadosa = lista || Math.random() < 0.5;
+  const cuidadosa = !novata && (lista || Math.random() < 0.5);
   let mejor = null;
   let mejorPuntos = -Infinity;
   for (const m of A.todosLegales(p, color)) {
@@ -1601,13 +1605,31 @@ function elegirJugada(p, color, lista) {
     if (m.promocion) puntos += 80;
     if (cuidadosa) puntos -= riesgo(nueva, color) * 9;
     puntos += bonoEstilo(m);
-    puntos += Math.random() * (lista ? 3 : 10);
+    puntos += Math.random() * (lista ? 3 : novata ? 25 : 10);
     if (puntos > mejorPuntos) {
       mejorPuntos = puntos;
       mejor = m;
     }
   }
   return mejor;
+}
+
+// Capi Noob: 4 de cada 10 veces mueve lo primero que se le ocurre (aunque
+// regale algo); las demás juega como la Semi-Pro pero distraída. Igual ve
+// los mates en 1, para que no sea un regalo total.
+function elegirJugadaNoob(p, color) {
+  const jugadas = A.todosLegales(p, color).filter((m) => !m.promocion || A.tipoDe(m.promocion) === "Q");
+  const mate = jugadas.find((m) => A.situacion(A.mover(p, m), color === "w" ? "b" : "w") === "mate");
+  if (mate) return mate;
+  if (Math.random() < 0.4) return jugadas[Math.floor(Math.random() * jugadas.length)];
+  return elegirJugada(p, color, false, true);
+}
+
+// La jugada de Capi según el nivel.
+function jugadaDeCapi(nivel, p, color) {
+  if (nivel === "noob") return elegirJugadaNoob(p, color);
+  if (nivel === "experta") return elegirJugadaExperta(p, color);
+  return elegirJugada(p, color, nivel === "lista");
 }
 
 // Las reglas de oro, en puntos: sacar caballos y alfiles al centro, enrocar,
@@ -1691,13 +1713,15 @@ function elegirJugadaExperta(p, color) {
 
 function elegirRival() {
   pos = A.desdeFEN(A.INICIAL);
-  textoEl.innerHTML = "¿Contra cuál Capi quieres jugar?";
+  textoEl.innerHTML = "¿Contra qué nivel de Capi quieres jugar? Van del más fácil al más difícil.";
   CapiRival.mostrar(null);
   panelEl.innerHTML = '<div class="opciones" id="rivales"></div>';
   const rivales = document.getElementById("rivales");
   [
-    { t: "🍊 Capi tranquila (para empezar)", rival: "tranquila" },
-    { t: "🤓 Capi lista (más difícil)", rival: "lista" },
+    { t: "🐣 Noob (para calentar)", rival: "noob" },
+    { t: "🍊 Semi-Pro (ya sabe jugar)", rival: "tranquila" },
+    { t: "🤓 Pro (no regala piezas)", rival: "lista" },
+    { t: "💻 Hacker (piensa 2 jugadas)", rival: "experta" },
   ].forEach((r) => {
     const boton = document.createElement("button");
     boton.className = "opcion";
@@ -1819,7 +1843,7 @@ function turnoCapi(mueca) {
   const s = sesion;
   setTimeout(() => {
     if (s !== sesion) return;
-    const respuesta = rival === "experta" ? elegirJugadaExperta(pos, colorCapi) : elegirJugada(pos, colorCapi, rival === "lista");
+    const respuesta = jugadaDeCapi(rival, pos, colorCapi);
     if (registro.length) registro[registro.length - 1].respuesta = respuesta;
     if (respuesta.captura) capturadas[colorCapi].push(respuesta.captura);
     aplicar(respuesta);
@@ -1841,8 +1865,9 @@ function revisarFin() {
   let estrellas;
   let texto;
   if (sit === "mate" && pos.turno !== colorNina) {
-    estrellas = rival === "tranquila" ? 2 : 3;
-    texto = rival === "experta" ? "¡JAQUE MATE! 🏆🎓 ¡Le ganaste a Capi experta!" : "¡JAQUE MATE! 🏆 ¡Le ganaste a Capi!";
+    // Noob ⭐, Semi-Pro ⭐⭐, Pro y Hacker ⭐⭐⭐.
+    estrellas = { noob: 1, tranquila: 2 }[rival] || 3;
+    texto = rival === "experta" ? "¡JAQUE MATE! 🏆💻 ¡Le ganaste a Capi Hacker!" : `¡JAQUE MATE! 🏆 ¡Le ganaste a ${RIVALES[rival]}!`;
     CapiRival.reaccionar("pierde");
   } else if (sit === "mate") {
     estrellas = 0;

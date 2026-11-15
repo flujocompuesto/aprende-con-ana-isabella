@@ -57,7 +57,8 @@ cada cambio en `main`). En local basta con abrir `index.html`.
   quién lo controla y una batalla contra Capi), reglas especiales (comer al
   paso, coronar, el enroque, ahogado y tablas), táctica (pieza sola, tenedor, clavada,
   descubierta), mates de campeona, finales (mate con dama, con torre, regla
-  del cuadrado) y retos (coordenadas, la compu experta). Cada día hay un
+  del cuadrado) y retos (coordenadas, Capi Hacker). Contra Capi se elige
+  nivel: Noob, Semi-Pro, Pro o Hacker. Cada día hay un
   **problema del día** con racha 🔥, y después de cada partida se puede ver
   **«¿Dónde me equivoqué?»**. Con **Jugar con papá** se juega de a dos en
   el mismo aparato o en línea, cada uno en el suyo, con un código de 4
