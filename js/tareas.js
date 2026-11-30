@@ -171,6 +171,20 @@ const deBorrador = (lista, i) => {
   return !!(x && x.deBorrador && i < (x.deBorrador[lista] || 0));
 };
 
+// Para elegirUno: ¿esta opción (ya con {N}… puestos) es de su borrador?
+const ideaDe = (lista, base) => (op) => {
+  const x = animal();
+  const i = (base || (x && x[lista]) || []).map(t).indexOf(op);
+  return i >= 0 && deBorrador(lista, i);
+};
+
+// La lección sin "The story teaches us that" (por si ella lo escribe) y,
+// si es una de las nuestras, con minúscula para seguir la oración.
+function leccion() {
+  const m = (plan.mensaje || "").replace(/^\s*the story teaches us that\s*/i, "").replace(/\.\s*$/, "");
+  return LECCIONES.map(t).some((l) => l.startsWith(m)) ? m.charAt(0).toLowerCase() + m.slice(1) : m;
+}
+
 // ---- Piezas para elegir ----
 
 // Una tarjeta en inglés (con 🔊) que se elige tocándola.
@@ -191,7 +205,7 @@ function tarjetaOpcion(texto, elegida, alTocar, etiqueta) {
 }
 
 // Elegir UNA de varias ideas, o escribir la propia.
-function elegirUno(cont, { opciones, campo, borrador, propia }) {
+function elegirUno(cont, { opciones, campo, idea, propia }) {
   const caja = document.createElement("div");
   caja.className = "lista-opciones";
   const pintar = () => {
@@ -203,7 +217,7 @@ function elegirUno(cont, { opciones, campo, borrador, propia }) {
           guardar();
           pintar();
           actualizarBotones();
-        }, borrador && deBorrador(borrador, i) ? "Tu idea" : "")
+        }, idea && idea(op) ? "Tu idea" : "")
       );
     });
     if (propia) {
@@ -232,8 +246,10 @@ function elegirVarias(cont, { opciones, campo, max, borrador, propia }) {
   caja.className = "lista-opciones";
   const extras = (plan.extras ||= {});
   const pintar = () => {
-    const elegidas = plan[campo] || [];
     const todas = [...opciones, ...(extras[campo] || [])];
+    // Lo elegido que ya no está en la lista (cambió She/He, por ejemplo) se suelta.
+    plan[campo] = (plan[campo] || []).filter((x) => todas.includes(x));
+    const elegidas = plan[campo];
     caja.innerHTML = `<p class="contador-elegidas">Elegiste <strong>${elegidas.length}</strong> de ${max}</p>`;
     todas.forEach((op, i) => {
       const esta = elegidas.includes(op);
@@ -336,8 +352,11 @@ function oracionMensaje() {
   const x = animal();
   if (!x || !plan.mensaje) return "";
   if (plan.tipoMensaje === "naturaleza") return plan.porEso || "";
-  const m = plan.mensaje.replace(/\.$/, "");
-  return `${x.nombre} learned that ${m.charAt(0).toLowerCase()}${m.slice(1)}.`;
+  const m = leccion();
+  // Con una de nuestras lecciones: "Daisy learned that…". Con la suya, tal cual la escribió.
+  return LECCIONES.map(t).some((l) => l.toLowerCase().startsWith(m.toLowerCase()))
+    ? `${x.nombre} learned that ${m}.`
+    : `${m.charAt(0).toUpperCase()}${m.slice(1)}.`;
 }
 
 // ---- Los pasos ----
@@ -458,9 +477,9 @@ const PASOS_CUENTO = [
     texto: () => "¿<strong>Dónde</strong> pasa tu cuento y <strong>cuándo</strong>? Elige uno de cada uno.",
     pintar(cont) {
       subtitulo(cont, "¿Dónde? <span class='pista-suave'>(where)</span>");
-      elegirUno(cont, { opciones: animal().donde.map(t), campo: "donde", borrador: "donde", propia: "in …" });
+      elegirUno(cont, { opciones: animal().donde.map(t), campo: "donde", idea: ideaDe("donde"), propia: "in …" });
       subtitulo(cont, "¿Cuándo? <span class='pista-suave'>(when)</span>");
-      elegirUno(cont, { opciones: animal().cuando.map(t), campo: "cuando", borrador: "cuando", propia: "on …" });
+      elegirUno(cont, { opciones: animal().cuando.map(t), campo: "cuando", idea: ideaDe("cuando"), propia: "on …" });
     },
     listo: () => !!plan.donde && !!plan.cuando,
   },
@@ -494,13 +513,13 @@ const PASOS_CUENTO = [
       cont.appendChild(caminos);
       if (plan.tipoMensaje === "leccion") {
         subtitulo(cont, "La lección");
-        elegirUno(cont, { opciones: LECCIONES.map(t), campo: "mensaje", borrador: x.borrador ? "lecciones" : null, propia: "The story teaches us that …" });
+        elegirUno(cont, { opciones: LECCIONES.map(t), campo: "mensaje", idea: ideaDe("lecciones", LECCIONES), propia: "Friends should …" });
       } else if (plan.tipoMensaje === "naturaleza") {
         // Dos cosas: la pregunta y la oración que la contesta al final.
         subtitulo(cont, "La pregunta que responde tu cuento");
-        elegirUno(cont, { opciones: x.pregunta ? [x.pregunta] : [], campo: "mensaje", propia: x.pregunta ? "Why do …?" : t("Why do {A}s …?") });
+        elegirUno(cont, { opciones: x.pregunta ? [x.pregunta] : [], campo: "mensaje", propia: t("Why does {a} …?") });
         subtitulo(cont, "Y la última oración del cuento");
-        elegirUno(cont, { opciones: x.porEso ? [x.porEso] : [], campo: "porEso", propia: t("And that is why {A}s … today.") });
+        elegirUno(cont, { opciones: x.porEso ? [x.porEso] : [], campo: "porEso", propia: t("And that is why every {A} … today.") });
       }
     },
     listo: () => !!plan.tipoMensaje && !!plan.mensaje && (plan.tipoMensaje === "leccion" || !!plan.porEso),
@@ -513,7 +532,7 @@ const PASOS_CUENTO = [
       const titulos = x.titulos.map(t);
       // Si el cuento explica la naturaleza, el título con "Why" va primero.
       if (plan.tipoMensaje === "naturaleza") titulos.sort((a, b) => (b.startsWith("Why") ? 1 : 0) - (a.startsWith("Why") ? 1 : 0));
-      elegirUno(cont, { opciones: titulos, campo: "titulo", borrador: "titulos", propia: "My Title" });
+      elegirUno(cont, { opciones: titulos, campo: "titulo", idea: ideaDe("titulos"), propia: "My Title" });
     },
     listo: () => !!plan.titulo,
   },
@@ -544,7 +563,7 @@ const PASOS_CUENTO = [
       subtitulo(cont, "El problema");
       const problemas = x.problemas.map(t);
       if (plan.tipoMensaje === "naturaleza" && plan.mensaje) problemas.unshift(`${x.nombre} wonders: “${plan.mensaje}”`);
-      elegirUno(cont, { opciones: problemas, campo: "problema", borrador: plan.tipoMensaje === "naturaleza" ? null : "problemas", propia: "The problem is that …" });
+      elegirUno(cont, { opciones: problemas, campo: "problema", idea: ideaDe("problemas"), propia: "The problem is that …" });
       subtitulo(cont, "Empieza el párrafo así…");
       elegirUno(cont, { opciones: MEDIOS.map(t), campo: "medio", propia: "Then …" });
       palabrasUtiles(cont);
@@ -655,7 +674,7 @@ function lineasPlan() {
       ["Setting (Where and When)", `The story happens ${plan.donde}, ${plan.cuando}.`],
       plan.tipoMensaje === "naturaleza"
         ? ["Imaginary Explanation", `${plan.mensaje}\n${plan.porEso}`]
-        : ["Lesson", `The story teaches us that ${plan.mensaje.charAt(0).toLowerCase()}${plan.mensaje.slice(1)}`],
+        : ["Lesson", `The story teaches us that ${leccion()}.`],
     ],
     parte2: [
       ["Beginning", `Start with: ${plan.inicio}`, "Introduce your characters and the setting. Add something curious."],
