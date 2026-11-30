@@ -354,5 +354,27 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
 - Herramientas de desarrollo en `herramientas/` (Node): generadores
   (problemas de ajedrez, mapa) y pruebas del ajedrez. Se suben con el resto
   del repo (el deploy publica la raíz), pero ninguna página las usa.
+- **Mis tareas** (`juegos/tareas.html` + `js/tareas.js`, datos en
+  `js/tareas-datos.js`; nov-2026): las tareas del colegio como un camino
+  con Capi, en su propia fila «Tus tareas» arriba de los juegos. Regla de
+  oro: **no se le da la tarea hecha**. En cada paso elige entre varias ideas
+  (o escribe la suya) y al final ve su plan ordenado para copiarlo y
+  escribirlo ella en el cuaderno, con una lista para revisar; marcar la
+  lista entera da 3 ⭐ (progreso `tareas` → id de la tarea; al agregar una,
+  subir `data-max` de la tarjeta). Lo que elige queda en
+  `aprende:tarea:<id>` (solo en ese aparato) y lo que escribe se muestra
+  escapado. Tarea nueva = una entrada en `TAREAS` (su `tipo` dice qué
+  pantalla la arma; hoy solo existe `cuento-animal`). Sin datos del colegio
+  (nombre, grado, maestra, fechas) ni el nombre del libro: es público.
+  - «Write a Tale» (`fabula-animal`, inglés): planear y escribir un cuento
+    de animales (Parte 1: animal, 3 cosas especiales, dibujo, personajes y
+    si se llevan bien, dónde y cuándo, lección o explicación de la
+    naturaleza; Parte 2: título y los párrafos Beginning, Middle y Ending).
+    Las ideas están en inglés con 🔊 (voz en-US) y las instrucciones en
+    español. Su borrador (Daisy la delfín, con Sammy y Coco) va primero y
+    marcado «Tu idea» (`deBorrador`); hay 4 animales más (búho, capibara,
+    camaleón, luciérnaga) y «Invento el mío» (listas genéricas con {N},
+    {A}, {S}…). Cada animal trae su pregunta de la naturaleza («Why do
+    dolphins jump…?») para el camino de la explicación.
 - Los 15 juegos están completos. Si se agregan juegos nuevos, seguir el mismo
   patrón (página en `juegos/` + script en `js/` + tarjeta en index.html).

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis tareas — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="pagina-tareas">
+  <header class="hero">
+    <h1>Mis tareas</h1>
+    <p>Capi te acompaña paso a paso. Tú eliges y tú escribes.</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+    <!-- Lista de tareas -->
+    <section id="pantalla-lista" class="juego">
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div>¡Hora de la tarea! Elige una y la hacemos juntas, paso a paso. Yo te doy ideas, pero <strong>la tarea la haces tú</strong> en tu cuaderno.</div>
+      </div>
+      <div id="tareas" class="capitulos"></div>
+    </section>
+
+    <!-- Una tarea, paso a paso -->
+    <section id="pantalla-tarea" class="juego" hidden>
+      <div class="barra-leccion">
+        <button class="volver-juego" id="btn-lista" aria-label="Volver a la lista de tareas">←</button>
+        <h2 id="titulo-paso"></h2>
+      </div>
+      <div id="puntos-pasos" class="puntos-pasos"></div>
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div id="texto-paso"></div>
+      </div>
+      <div id="contenido-paso" class="contenido-tarea"></div>
+      <p id="mensaje-tarea" class="mensaje-juego"></p>
+      <div class="acciones">
+        <button id="btn-atras" class="boton quitar">← Atrás</button>
+        <button id="btn-siguiente" class="boton siguiente">Siguiente →</button>
+      </div>
+      <p id="fin-record" class="fin-record" hidden></p>
+    </section>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="../js/comun.js"></script>
+  <script src="../js/tareas-datos.js"></script>
+  <script src="../js/tareas.js"></script>
+</body>
+</html>

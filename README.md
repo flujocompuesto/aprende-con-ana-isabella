@@ -24,6 +24,13 @@ cada cambio en `main`). En local basta con abrir `index.html`.
 - `js/inicio.js` — muestra el progreso en la página de inicio.
 - `js/` — la lógica de cada juego (un archivo por juego).
 
+## Mis tareas
+
+Las tareas del colegio, paso a paso con Capi: en cada paso se elige una
+idea (o se escribe la propia) y al final queda un plan para escribir la
+tarea en el cuaderno. La primera es «Write a Tale», un cuento de animales
+en inglés. Las tareas se agregan en `js/tareas-datos.js`.
+
 ## Juegos disponibles
 
 - **Robot Programador** — arma un programa de flechas para que el robot
