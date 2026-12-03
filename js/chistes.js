@@ -3,7 +3,7 @@
 // - Chistes: por categoría, sin repetir hasta ver todos; se revela el
 //   remate tocando, Capi se ríe, y se pueden guardar favoritos e inventar
 //   chistes propios. No dan estrellas.
-// - Adivinanzas: 3 niveles de 8 al azar, 4 opciones. Suma la que adivina al
+// - Adivinanzas: 3 niveles de 10 al azar (de 12), 4 opciones. Suma la que adivina al
 //   primer intento y sin pista. Al adivinar se marca dónde estaba escondida
 //   la respuesta, si la adivinanza la escondía. Progreso "chistes" → nivel.
 // Datos en js/chistes-datos.js. Favoritos y chistes propios quedan en este
@@ -250,7 +250,9 @@ $("btn-guardar-mio").addEventListener("click", () => {
   $("mio-r").value = "";
   Aprende.sonido.acierto();
   categoria = "mios";
-  mazo = [];
+  // El recién inventado sale primero.
+  const nuevo = mios().find((c) => c.id === id);
+  mazo = [nuevo, ...mezclar(mios().filter((c) => c.id !== id))];
   actual = null;
   pintarCategorias();
   otroChiste();

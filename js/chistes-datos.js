@@ -104,7 +104,7 @@ const ADIVINANZAS = [
 
   // Medio
   { id: "aguacate", nivel: "medio", texto: ["Agua pasa por mi casa,", "cate de mi corazón."], respuesta: "el aguacate", emoji: "🥑", trampas: ["la sandía", "el coco", "el pepino"], pista: "Junta la primera palabra con la que empieza el segundo verso.", escondida: ["Agua", "cate"] },
-  { id: "coco", nivel: "medio", texto: ["Tiene ojos y no ve,", "tiene agua y no la bebe,", "tiene carne y no la come."], respuesta: "el coco", emoji: "🥥", trampas: ["la papa", "la sandía", "la piña"], pista: "Cae de una palmera." },
+  { id: "coco", nivel: "medio", texto: ["Tiene ojos y no ve,", "tiene agua y no la bebe,", "tiene carne y no la come."], respuesta: "el coco", emoji: "🥥", trampas: ["la papa", "la sandía", "la manzana"], pista: "Cae de una palmera." },
   { id: "ajo", nivel: "medio", texto: ["Tiene dientes", "y no come;", "tiene cabeza", "y no piensa."], respuesta: "el ajo", emoji: "🧄", trampas: ["el peine", "la cebolla", "la zanahoria"], pista: "Se usa para cocinar y huele fuerte." },
   { id: "cebolla", nivel: "medio", texto: ["En el campo me crié,", "atada con verdes lazos,", "y aquel que llora por mí", "me está partiendo en pedazos."], respuesta: "la cebolla", emoji: "🧅", trampas: ["el ajo", "la lechuga", "la zanahoria"], pista: "Cuando la cortas, te hace llorar." },
   { id: "lengua", nivel: "medio", texto: ["Entre dos paredes blancas", "hay una flor colorada,", "que con lluvia o con sol", "siempre está mojada."], respuesta: "la lengua", emoji: "👅", trampas: ["la rosa", "la fresa", "el pez"], pista: "Las paredes blancas son los dientes." },
@@ -131,6 +131,6 @@ const ADIVINANZAS = [
   { id: "labios", nivel: "dificil", texto: ["Dos hermanos sonrosados,", "juntos en silencio están,", "pero siempre necesitan", "separarse para hablar."], respuesta: "los labios", emoji: "👄", trampas: ["las orejas", "los ojos", "las manos"], pista: "Están en tu cara, alrededor de la boca." },
 ];
 
-const POR_PARTIDA_ADIVINANZAS = 8;
+const POR_PARTIDA_ADIVINANZAS = 10;
 
 if (typeof module !== "undefined") module.exports = { CATEGORIAS_CHISTES, CHISTES, NIVELES_ADIVINANZAS, ADIVINANZAS, POR_PARTIDA_ADIVINANZAS };

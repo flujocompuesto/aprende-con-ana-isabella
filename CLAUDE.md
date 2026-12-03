@@ -386,8 +386,8 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
   en). Favoritos (`aprende:chistes-favoritos`) y chistes propios
   (`aprende:chistes-mios`) son **objetos**, no listas, para que el traspaso
   de `progreso.html` los combine. No dan estrellas. **Adivinanzas**: 36
-  en 3 niveles con candado (medio pide ⭐ en fácil; difícil, en medio), 8 al
-  azar por partida, 4 opciones; suma la que adivina al primer intento y sin
+  en 3 niveles con candado (medio pide ⭐ en fácil; difícil, en medio), 10
+  al azar de 12 por partida (así 3 ⭐ permiten un error), 4 opciones; suma la que adivina al primer intento y sin
   pista. Al acertar se marca en amarillo dónde estaba escondida la
   respuesta (`escondida`: «plata no es», «Agua… cate»). Progreso `chistes`
   → nivel, máximo 9 ⭐. Reglas del contenido: cortos, de la tradición oral
