@@ -352,7 +352,7 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
   **combina**, nunca se pisa: mejores estrellas, la racha más reciente, la
   caja más alta de cada multiplicación.
 - Herramientas de desarrollo en `herramientas/` (Node): generadores
-  (problemas de ajedrez, mapa) y pruebas del ajedrez. Se suben con el resto
+  (problemas de ajedrez, mapa) y pruebas (ajedrez, chistes). Se suben con el resto
   del repo (el deploy publica la raíz), pero ninguna página las usa.
 - **Mis tareas** (`juegos/tareas.html` + `js/tareas.js`, datos en
   `js/tareas-datos.js`; nov-2026): las tareas del colegio como un camino
@@ -376,5 +376,24 @@ y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
     camaleón, luciérnaga) y «Invento el mío» (listas genéricas con {N},
     {A}, {S}…). Cada animal trae su pregunta de la naturaleza («Why do
     dolphins jump…?») para el camino de la explicación.
-- Los 15 juegos están completos. Si se agregan juegos nuevos, seguir el mismo
+- "Chistes y adivinanzas" (`juegos/chistes.html` + `js/chistes.js`, datos en
+  `js/chistes-datos.js`; dic-2026). Dos pestañas (`#adivinanzas` abre la
+  segunda). **Chistes**: 46 cortos (pregunta y remate) en 5 categorías
+  (animales, del cole, «¿Qué le dijo…?», Capi/ajedrez/fútbol/robots y en
+  inglés con un «truco» que explica el juego de palabras); se revela
+  tocando, Capi se ríe (`CapiRival.dibujo`, por eso carga
+  `js/capi-rival.js`), no se repiten hasta ver todos, voz opcional (es o
+  en). Favoritos (`aprende:chistes-favoritos`) y chistes propios
+  (`aprende:chistes-mios`) son **objetos**, no listas, para que el traspaso
+  de `progreso.html` los combine. No dan estrellas. **Adivinanzas**: 36
+  en 3 niveles con candado (medio pide ⭐ en fácil; difícil, en medio), 8 al
+  azar por partida, 4 opciones; suma la que adivina al primer intento y sin
+  pista. Al acertar se marca en amarillo dónde estaba escondida la
+  respuesta (`escondida`: «plata no es», «Agua… cate»). Progreso `chistes`
+  → nivel, máximo 9 ⭐. Reglas del contenido: cortos, de la tradición oral
+  o nuevos, sin burlarse de cómo habla o cómo es nadie, nada de novios, y
+  las 3 trampas de cada adivinanza NO pueden servir también como respuesta.
+  `node herramientas/probar-chistes.js` lo revisa (ids, trampas,
+  escondidas, que alcancen para una partida).
+- Los 16 juegos están completos. Si se agregan juegos nuevos, seguir el mismo
   patrón (página en `juegos/` + script en `js/` + tarjeta en index.html).

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chistes y adivinanzas — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="pagina-chistes">
+  <header class="hero">
+    <h1>Chistes y adivinanzas</h1>
+    <p>Para reírte un montón… y para ponerle a pensar a tu cabeza.</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+    <div class="pestanas" role="tablist">
+      <button class="pestana" role="tab" data-pestana="chistes">Chistes</button>
+      <button class="pestana" role="tab" data-pestana="adivinanzas">Adivinanzas</button>
+    </div>
+
+    <!-- Chistes -->
+    <section id="pantalla-chistes" class="juego" hidden>
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div>Lee la pregunta, piensa… y toca <strong>Ver respuesta</strong>. ¿Te encantó? Guárdalo en tus favoritos para contárselo a papá. ¡Y puedes inventar los tuyos!</div>
+      </div>
+      <div id="categorias" class="chips-categorias"></div>
+      <article class="tarjeta-chiste">
+        <div id="capi-chiste" class="capi-chiste" aria-hidden="true"></div>
+        <p id="contador-chiste" class="pista-suave"></p>
+        <p id="pregunta-chiste" class="pregunta-chiste"></p>
+        <div id="remate-chiste" class="remate-chiste" hidden></div>
+        <div class="acciones">
+          <button id="btn-revelar" class="boton siguiente">Ver respuesta</button>
+          <button id="btn-oir-chiste" class="boton quitar" aria-label="Que Capi lo lea en voz alta">🔊 Que Capi lo cuente</button>
+        </div>
+        <div class="acciones">
+          <button id="btn-favorito" class="boton pista" hidden>☆ Me encantó</button>
+          <button id="btn-borrar-mio" class="boton borrar" hidden>Borrar este chiste</button>
+          <button id="btn-otro" class="boton ejecutar">Otro chiste →</button>
+        </div>
+      </article>
+      <p id="mensaje-chistes" class="mensaje-juego"></p>
+
+      <details class="inventa-chiste">
+        <summary>Inventa tu propio chiste</summary>
+        <label class="campo-plan"><span class="etiqueta-campo">La pregunta</span>
+          <input id="mio-p" class="entrada-plan" maxlength="140" placeholder="¿Qué le dijo un lápiz a otro?" /></label>
+        <label class="campo-plan"><span class="etiqueta-campo">La respuesta (el remate)</span>
+          <input id="mio-r" class="entrada-plan" maxlength="140" placeholder="…" /></label>
+        <div class="acciones"><button id="btn-guardar-mio" class="boton ejecutar">Guardar mi chiste</button></div>
+        <p class="pista-suave">Tus chistes se quedan solo en este aparato, en «Los míos».</p>
+      </details>
+    </section>
+
+    <!-- Adivinanzas: elegir nivel -->
+    <section id="pantalla-adivinanzas" class="juego" hidden>
+      <h2>Elige tu nivel</h2>
+      <p>Cada partida tiene 8 adivinanzas. Si la adivinas al primer intento y sin pista, ¡suma para las estrellas!</p>
+      <div class="niveles" data-juego="chistes">
+        <button class="nivel facil" data-nivel="facil">
+          <span class="emoji">●○○</span>
+          <span class="nombre">Fácil</span>
+          <span class="detalle">Frutas, animales y cosas de la casa</span>
+        </button>
+        <button class="nivel intermedio" data-nivel="medio" data-requiere="facil">
+          <span class="emoji">●●○</span>
+          <span class="nombre">Medio</span>
+          <span class="detalle">Hay que pensar un poquito más <span class="candado-nivel">· 🔒 Gana una estrella en Fácil</span></span>
+        </button>
+        <button class="nivel dificil" data-nivel="dificil" data-requiere="medio">
+          <span class="emoji">●●●</span>
+          <span class="nombre">Difícil</span>
+          <span class="detalle">Trampas, palabras escondidas ¡y un número! <span class="candado-nivel">· 🔒 Gana una estrella en Medio</span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Adivinanzas: jugar -->
+    <section id="pantalla-adivinar" class="juego" hidden>
+      <div class="barra-superior">
+        <button class="volver-juego" id="btn-salir-adivinar" aria-label="Salir">←</button>
+        <span id="aciertos-adivinar" class="puntos">Aciertos: 0</span>
+        <span id="contador-adivinar" class="contador">1/8</span>
+      </div>
+      <div id="capi-adivinar" class="capi-chiste" aria-hidden="true"></div>
+      <div id="versos" class="versos"></div>
+      <div id="opciones-adivinar" class="opciones"></div>
+      <p id="mensaje-adivinar" class="mensaje-juego"></p>
+      <div id="revelado" class="revelado" hidden></div>
+      <div class="acciones">
+        <button id="btn-pista" class="boton pista">Pista</button>
+        <button id="btn-siguiente-adivinar" class="boton siguiente" hidden>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Fin de las adivinanzas -->
+    <section id="pantalla-fin" class="juego" hidden>
+      <div id="fin-estrellas" class="fin-estrellas">⭐⭐⭐</div>
+      <h2 id="fin-felicitacion">¡Muy bien!</h2>
+      <p id="fin-resumen" class="fin-puntaje"></p>
+      <p id="fin-record" class="fin-record" hidden></p>
+      <div class="acciones">
+        <button id="btn-otra-vez" class="boton ejecutar">Otra vez</button>
+        <button id="btn-niveles" class="boton siguiente">Elegir nivel</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="../js/comun.js"></script>
+  <script src="../js/capi-rival.js"></script>
+  <script src="../js/chistes-datos.js"></script>
+  <script src="../js/chistes.js"></script>
+</body>
+</html>

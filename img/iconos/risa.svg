@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Una carita muerta de risa y un globo con un signo de pregunta. -->
+  <g stroke="#2b2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="26" cy="36" r="20" fill="#f6dc8c"/>
+    <path d="M16 31 q4 -5 8 0 M28 31 q4 -5 8 0" fill="none"/>
+    <path d="M15 39 q11 14 22 0 z" fill="#d65a46"/>
+    <path d="M40 6 h18 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 h-8 l-6 6 v-6 h-4 a4 4 0 0 1 -4 -4 v-12 a4 4 0 0 1 4 -4 z" fill="#fffdf8"/>
+    <path d="M46 12 q3 -3 6 0 q1 3 -3 5 v2" fill="none" stroke-width="2.6"/>
+  </g>
+  <circle cx="49" cy="22.5" r="1.6" fill="#2b2118"/>
+</svg>

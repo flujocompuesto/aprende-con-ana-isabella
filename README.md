@@ -3,7 +3,7 @@
 Sitio de juegos educativos hecho a mano por su papá para una niña de 8 a 10
 años: programación, robótica, banderas, matemáticas, lectura, memoria,
 fracciones, inglés, portugués, ajedrez, videos para YouTube, geografía,
-finanzas para niños, cuentos y tablas de multiplicar.
+finanzas para niños, cuentos, tablas de multiplicar y chistes y adivinanzas.
 Cada juego tiene niveles, sonidos, celebraciones y estrellas que se guardan
 en el navegador. Los niveles más difíciles se abren al ganar estrellas en los
 anteriores.
@@ -32,6 +32,10 @@ tarea en el cuaderno. La primera es «Write a Tale», un cuento de animales
 en inglés. Las tareas se agregan en `js/tareas-datos.js`.
 
 ## Juegos disponibles
+
+- **Chistes y adivinanzas** — chistes cortos por categoría (también en
+  inglés) para revelar tocando, con favoritos y chistes inventados por ella;
+  y adivinanzas en 3 niveles que marcan dónde estaba escondida la respuesta.
 
 - **Robot Programador** — arma un programa de flechas para que el robot
   llegue a la estrella esquivando rocas. 8 niveles que se desbloquean en
