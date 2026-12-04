@@ -15,149 +15,182 @@
   </header>
 
   <main>
-    <h2 class="titulo-seccion">Tus tareas</h2>
+    <section class="materia" id="tareas" aria-labelledby="titulo-tareas">
+      <h2 class="titulo-seccion" id="titulo-tareas">Tus tareas</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-azul" href="juegos/tareas.html" data-juego="tareas" data-max="3">
+          <img class="icono-juego" src="img/iconos/tarea.svg" alt="" />
+          <h3>Mis tareas</h3>
+          <p>La tarea del colegio, paso a paso con Capi. Tú eliges las ideas y tú la escribes.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Empezar →</span>
+        </a>
+      </div>
+    </section>
 
-    <div class="juegos-hub">
-      <a class="juego-card color-azul" href="juegos/tareas.html" data-juego="tareas" data-max="3">
-        <img class="icono-juego" src="img/iconos/tarea.svg" alt="" />
-        <h3>Mis tareas</h3>
-        <p>La tarea del colegio, paso a paso con Capi. Tú eliges las ideas y tú la escribes.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Empezar →</span>
-      </a>
-    </div>
+    <!-- Lo último que abrió en este aparato (lo llena js/inicio.js). -->
+    <section id="sigue" class="materia sigue" aria-labelledby="titulo-sigue" hidden>
+      <h2 class="titulo-seccion" id="titulo-sigue">Sigue donde te quedaste</h2>
+      <div class="juegos-hub"></div>
+    </section>
 
-    <h2 class="titulo-seccion">Tus juegos</h2>
+    <section class="materia" id="numeros" aria-labelledby="titulo-numeros">
+      <h2 class="titulo-seccion" id="titulo-numeros">Números</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-amarillo" href="juegos/numeros-magicos.html" data-juego="numeros" data-max="12">
+          <img class="icono-juego" src="img/iconos/abaco.svg" alt="" />
+          <h3>Números mágicos</h3>
+          <p>Sumas, restas, multiplicaciones y más. ¡Gana estrellas!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-    <div class="juegos-hub">
-      <a class="juego-card color-turquesa" href="lecciones/leccion-01-que-es-programar.html" data-juego="robot" data-max="24">
-        <img class="icono-juego" src="img/iconos/robot.svg" alt="" />
-        <h3>Robot Programador</h3>
-        <p>Programa al robot para que esquive las rocas. ¡8 niveles!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-menta" href="juegos/tablas.html" data-juego="tablas" data-max="30">
+          <img class="icono-juego" src="img/iconos/tablas.svg" alt="" />
+          <h3>Tablas de multiplicar</h3>
+          <p>Un repaso que te pregunta más las que te cuestan.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-morado" href="juegos/robotica.html" data-juego="robotica" data-max="60">
-        <img class="icono-juego" src="img/iconos/robotica.svg" alt="" />
-        <h3>Robótica</h3>
-        <p>Programa un robot con sensores y arma circuitos con Capi, la ingeniera.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-naranja" href="juegos/fracciones-divertidas.html" data-juego="fracciones" data-max="12">
+          <img class="icono-juego" src="img/iconos/pizza.svg" alt="" />
+          <h3>Fracciones divertidas</h3>
+          <p>Colorea, identifica y compara fracciones con pizzas y barras.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-celeste" href="juegos/geografia.html" data-juego="geografia" data-max="12">
-        <img class="icono-juego" src="img/iconos/mundo.svg" alt="" />
-        <h3>Explora el mundo</h3>
-        <p>Continentes, países y capitales tocando el mapa.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-oro" href="juegos/alcancia.html" data-juego="alcancia" data-max="12">
+          <img class="icono-juego" src="img/iconos/alcancia.svg" alt="" />
+          <h3>Mi alcancía</h3>
+          <p>Ahorra, decide y haz crecer tu dinero con Capi.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
-      <a class="juego-card color-azul" href="juegos/banderas-del-mundo.html" data-juego="banderas" data-max="12">
-        <img class="icono-juego" src="img/iconos/bandera.svg" alt="" />
-        <h3>Banderas del mundo</h3>
-        <p>Adivina el país por su bandera. ¡Tres niveles de reto!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+    <section class="materia" id="lectura" aria-labelledby="titulo-lectura">
+      <h2 class="titulo-seccion" id="titulo-lectura">Lectura y cuentos</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-lila" href="juegos/cuentos.html" data-juego="cuentos" data-max="66">
+          <img class="icono-juego" src="img/iconos/cuento.svg" alt="" />
+          <h3>Cuentos de Capi</h3>
+          <p>Lee o escucha un cuento y contesta qué entendiste.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-amarillo" href="juegos/numeros-magicos.html" data-juego="numeros" data-max="12">
-        <img class="icono-juego" src="img/iconos/abaco.svg" alt="" />
-        <h3>Números mágicos</h3>
-        <p>Sumas, restas, multiplicaciones y más. ¡Gana estrellas!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-rosa" href="juegos/aventura-lectura.html" data-juego="lectura" data-max="12">
+          <img class="icono-juego" src="img/iconos/libro.svg" alt="" />
+          <h3>Aventura de lectura</h3>
+          <p>Ordena las letras y forma la palabra. ¡Gana estrellas!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-menta" href="juegos/tablas.html" data-juego="tablas" data-max="30">
-        <img class="icono-juego" src="img/iconos/tablas.svg" alt="" />
-        <h3>Tablas de multiplicar</h3>
-        <p>Un repaso que te pregunta más las que te cuestan.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-amarillo" href="juegos/chistes.html" data-juego="chistes" data-max="9">
+          <img class="icono-juego" src="img/iconos/risa.svg" alt="" />
+          <h3>Chistes y adivinanzas</h3>
+          <p>Chistes cortos para reírte y adivinanzas para pensar. ¡Inventa los tuyos!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
-      <a class="juego-card color-rosa" href="juegos/aventura-lectura.html" data-juego="lectura" data-max="12">
-        <img class="icono-juego" src="img/iconos/libro.svg" alt="" />
-        <h3>Aventura de lectura</h3>
-        <p>Ordena las letras y forma la palabra. ¡Gana estrellas!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+    <section class="materia" id="idiomas" aria-labelledby="titulo-idiomas">
+      <h2 class="titulo-seccion" id="titulo-idiomas">Idiomas</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-coral" href="juegos/ingles-divertido.html" data-juego="ingles" data-max="45">
+          <img class="icono-juego" src="img/iconos/ingles.svg" alt="" />
+          <h3>Inglés divertido</h3>
+          <p>Mira, escucha y escribe palabras en inglés. ¡Contra reloj!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-lila" href="juegos/cuentos.html" data-juego="cuentos" data-max="66">
-        <img class="icono-juego" src="img/iconos/cuento.svg" alt="" />
-        <h3>Cuentos de Capi</h3>
-        <p>Lee o escucha un cuento y contesta qué entendiste.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-lima" href="juegos/portugues.html" data-juego="portugues" data-max="48">
+          <img class="icono-juego" src="img/iconos/portugues.svg" alt="" />
+          <h3>Curso de portugués</h3>
+          <p>11 unidades con Capi: palabras, frases y conversaciones en portugués.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
-      <a class="juego-card color-verde" href="juegos/memoria-perritos.html" data-juego="memoria" data-max="12">
-        <img class="icono-juego" src="img/iconos/perro.svg" alt="" />
-        <h3>Memoria de perritos</h3>
-        <p>Encuentra las parejas de perritos. ¡Entrena tu memoria!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+    <section class="materia" id="mundo" aria-labelledby="titulo-mundo">
+      <h2 class="titulo-seccion" id="titulo-mundo">El mundo</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-celeste" href="juegos/geografia.html" data-juego="geografia" data-max="12">
+          <img class="icono-juego" src="img/iconos/mundo.svg" alt="" />
+          <h3>Explora el mundo</h3>
+          <p>Continentes, países y capitales tocando el mapa.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-naranja" href="juegos/fracciones-divertidas.html" data-juego="fracciones" data-max="12">
-        <img class="icono-juego" src="img/iconos/pizza.svg" alt="" />
-        <h3>Fracciones divertidas</h3>
-        <p>Colorea, identifica y compara fracciones con pizzas y barras.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-azul" href="juegos/banderas-del-mundo.html" data-juego="banderas" data-max="12">
+          <img class="icono-juego" src="img/iconos/bandera.svg" alt="" />
+          <h3>Banderas del mundo</h3>
+          <p>Adivina el país por su bandera. ¡Tres niveles de reto!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
-      <a class="juego-card color-oro" href="juegos/alcancia.html" data-juego="alcancia" data-max="12">
-        <img class="icono-juego" src="img/iconos/alcancia.svg" alt="" />
-        <h3>Mi alcancía</h3>
-        <p>Ahorra, decide y haz crecer tu dinero con Capi.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+    <section class="materia" id="tecnologia" aria-labelledby="titulo-tecnologia">
+      <h2 class="titulo-seccion" id="titulo-tecnologia">Robots y tecnología</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-turquesa" href="lecciones/leccion-01-que-es-programar.html" data-juego="robot" data-max="24">
+          <img class="icono-juego" src="img/iconos/robot.svg" alt="" />
+          <h3>Robot Programador</h3>
+          <p>Programa al robot para que esquive las rocas. ¡8 niveles!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-coral" href="juegos/ingles-divertido.html" data-juego="ingles" data-max="45">
-        <img class="icono-juego" src="img/iconos/ingles.svg" alt="" />
-        <h3>Inglés divertido</h3>
-        <p>Mira, escucha y escribe palabras en inglés. ¡Contra reloj!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-morado" href="juegos/robotica.html" data-juego="robotica" data-max="60">
+          <img class="icono-juego" src="img/iconos/robotica.svg" alt="" />
+          <h3>Robótica</h3>
+          <p>Programa un robot con sensores y arma circuitos con Capi, la ingeniera.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-lima" href="juegos/portugues.html" data-juego="portugues" data-max="48">
-        <img class="icono-juego" src="img/iconos/portugues.svg" alt="" />
-        <h3>Curso de portugués</h3>
-        <p>11 unidades con Capi: palabras, frases y conversaciones en portugués.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+        <a class="juego-card color-pizarra" href="juegos/videos.html" data-juego="videos" data-max="21">
+          <img class="icono-juego" src="img/iconos/camara.svg" alt="" />
+          <h3>Estudio de videos</h3>
+          <p>Aprende a crear videos para YouTube: idea, guion, grabar, editar y subir.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
-      <a class="juego-card color-madera" href="juegos/ajedrez.html" data-juego="ajedrez" data-max="78">
-        <img class="icono-juego" src="img/iconos/peon.svg" alt="" />
-        <h3>Aprende ajedrez</h3>
-        <p>Con Capi: táctica, mates, finales y un problema nuevo cada día.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
+    <section class="materia" id="mente" aria-labelledby="titulo-mente">
+      <h2 class="titulo-seccion" id="titulo-mente">Juegos de mente</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-madera" href="juegos/ajedrez.html" data-juego="ajedrez" data-max="78">
+          <img class="icono-juego" src="img/iconos/peon.svg" alt="" />
+          <h3>Aprende ajedrez</h3>
+          <p>Con Capi: táctica, mates, finales y un problema nuevo cada día.</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
 
-      <a class="juego-card color-amarillo" href="juegos/chistes.html" data-juego="chistes" data-max="9">
-        <img class="icono-juego" src="img/iconos/risa.svg" alt="" />
-        <h3>Chistes y adivinanzas</h3>
-        <p>Chistes cortos para reírte y adivinanzas para pensar. ¡Inventa los tuyos!</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
-
-      <a class="juego-card color-pizarra" href="juegos/videos.html" data-juego="videos" data-max="21">
-        <img class="icono-juego" src="img/iconos/camara.svg" alt="" />
-        <h3>Estudio de videos</h3>
-        <p>Aprende a crear videos para YouTube: idea, guion, grabar, editar y subir.</p>
-        <span class="progreso-card"></span>
-        <span class="jugar">Jugar →</span>
-      </a>
-    </div>
+        <a class="juego-card color-verde" href="juegos/memoria-perritos.html" data-juego="memoria" data-max="12">
+          <img class="icono-juego" src="img/iconos/perro.svg" alt="" />
+          <h3>Memoria de perritos</h3>
+          <p>Encuentra las parejas de perritos. ¡Entrena tu memoria!</p>
+          <span class="progreso-card"></span>
+          <span class="jugar">Jugar →</span>
+        </a>
+      </div>
+    </section>
 
     <p class="enlace-progreso"><a href="progreso.html">🔄 ¿Juegas en otro aparato? Lleva tus estrellas</a></p>
   </main>

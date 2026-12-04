@@ -15,13 +15,15 @@ cada cambio en `main`). En local basta con abrir `index.html`.
 
 ## Estructura
 
-- `index.html` — página de inicio: los juegos y las estrellas ganadas.
+- `index.html` — página de inicio: las tareas, «Sigue donde te quedaste» y
+  los juegos agrupados por materia, con las estrellas ganadas.
 - `lecciones/` y `juegos/` — una página por juego.
 - `css/style.css` — estilos compartidos (estilo libro ilustrado).
 - `img/` — Capi, la capibara mascota, y los íconos dibujados de cada juego.
 - `js/comun.js` — sonidos, confeti, animaciones y estrellas guardadas
   (lo usan todos los juegos).
-- `js/inicio.js` — muestra el progreso en la página de inicio.
+- `js/inicio.js` — arma «Sigue donde te quedaste» y muestra el progreso en
+  la página de inicio.
 - `js/` — la lógica de cada juego (un archivo por juego).
 
 ## Mis tareas
@@ -114,5 +116,6 @@ en inglés. Las tareas se agregan en `js/tareas-datos.js`.
    `js/comun.js` antes del script del juego).
 2. Crea su lógica en `js/mi-juego.js` y, al terminar la partida, llama
    `Aprende.finDePartida("mi-juego", nivel, estrellas)`.
-3. Agrega su tarjeta en `index.html` con `data-juego="mi-juego"` y
-   `data-max` (estrellas máximas) para que se vea el progreso.
+3. Agrega su tarjeta en `index.html`, dentro de la materia que le toca
+   (`<section class="materia">`), con `data-juego="mi-juego"` y `data-max`
+   (estrellas máximas) para que se vea el progreso.

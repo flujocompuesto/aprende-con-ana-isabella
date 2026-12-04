@@ -259,10 +259,49 @@ const Aprende = (() => {
     return record;
   }
 
+  // ---- Lo último que abrió (para «Sigue donde te quedaste» del inicio) ----
+
+  const CLAVE_RECIENTES = "aprende:recientes";
+  const MAX_RECIENTES = 8;
+
+  // Ruta de una página relativa a la raíz del sitio, sin ".html": en
+  // producción Cloudflare quita la extensión (juegos/ajedrez.html →
+  // /juegos/ajedrez) y en local no, así que las dos se comparan igual.
+  function ruta(direccion) {
+    const url = new URL(direccion, location.href);
+    let r = url.pathname.startsWith(RAIZ.pathname) ? url.pathname.slice(RAIZ.pathname.length) : url.pathname;
+    r = r.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1");
+    return r;
+  }
+
+  // Cada página de juego anota cuándo se abrió (solo juegos y lecciones;
+  // el inicio y el progreso no cuentan). Es un objeto { ruta: fecha }.
+  function anotarVisita() {
+    const r = ruta(location.href);
+    if (!/^(juegos|lecciones)\//.test(r)) return;
+    const recientes = leer(CLAVE_RECIENTES, {});
+    const lista = recientes && typeof recientes === "object" ? recientes : {};
+    lista[r] = Date.now();
+    const ultimas = Object.entries(lista)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, MAX_RECIENTES);
+    escribir(CLAVE_RECIENTES, Object.fromEntries(ultimas));
+  }
+
+  // Rutas abiertas, de la más nueva a la más vieja.
+  function recientes() {
+    const lista = leer(CLAVE_RECIENTES, {});
+    if (!lista || typeof lista !== "object") return [];
+    return Object.entries(lista)
+      .sort((a, b) => b[1] - a[1])
+      .map(([r]) => r);
+  }
+
   const alCargar = () => {
     ponerMascota();
     ponerBotonSonido();
     actualizarCandados();
+    anotarVisita();
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", alCargar);
@@ -283,5 +322,7 @@ const Aprende = (() => {
     textoEstrellas,
     finDePartida,
     actualizarCandados,
+    ruta,
+    recientes,
   };
 })();

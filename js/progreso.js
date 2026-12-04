@@ -6,7 +6,8 @@
 // cada multiplicación. Nada se borra.
 
 const PREFIJO = "ANA1-";
-const NO_LLEVAR = ["aprende:silencio"]; // preferencia de cada aparato
+// Preferencias de cada aparato: el silencio y lo último que se abrió ahí.
+const NO_LLEVAR = ["aprende:silencio", "aprende:recientes"];
 
 const mensajeEl = document.getElementById("mensaje-progreso");
 const salidaEl = document.getElementById("codigo-salida");

@@ -77,8 +77,26 @@ dispositivos y se pierde si se borran los datos del sitio.
 
 **Juego nuevo**: cargar `comun.js`, poner `<p id="fin-record" class="fin-record"
 hidden>` en la pantalla final, llamar `Aprende.finDePartida(...)`, y en
-`index.html` darle a la tarjeta `data-juego` + `data-max` (estrellas máximas)
-y un `<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
+`index.html` poner su tarjeta **dentro de la materia que le toca** (ver
+«Portada» abajo) con `data-juego` + `data-max` (estrellas máximas) y un
+`<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
+
+**Portada** (`index.html`, dic-2026): arriba «Tus tareas», después «Sigue
+donde te quedaste» y los juegos por materia, cada una un `<section
+class="materia">` con su `.juegos-hub`: Números (números, tablas,
+fracciones, alcancía), Lectura y cuentos (cuentos, lectura, chistes),
+Idiomas (inglés, portugués), El mundo (geografía, banderas), Robots y
+tecnología (robot, robótica, videos) y Juegos de mente (ajedrez, memoria).
+Las tarjetas son filas (ícono, nombre, descripción, estrellas y una
+flecha): 1 columna en el celular (sin la descripción) y 2 en la tablet y la
+compu. Con tarjetas altas la portada medía ~6.200px en el celular; así,
+~3.300. «Sigue donde te quedaste»: `comun.js` anota cada página de
+`juegos/` o `lecciones/` que se abre en `aprende:recientes` ({ruta: fecha},
+solo en ese aparato: `progreso.html` no lo lleva) y `js/inicio.js` copia
+ahí las tarjetas de los 3 últimos juegos (Mis tareas no, ya está arriba).
+`Aprende.ruta(url)` compara sin `.html`, porque en producción Cloudflare
+quita la extensión (`/juegos/ajedrez.html` → 308 → `/juegos/ajedrez`) y en
+local no.
 
 ## Estado actual
 - "Robot Programador" (`lecciones/leccion-01-que-es-programar.html` +
