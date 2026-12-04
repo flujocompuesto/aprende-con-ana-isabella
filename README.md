@@ -34,6 +34,14 @@ banderas y el ajedrez en línea (la voz 🔊 depende de cada aparato).
   internet. Después de agregar o borrar archivos, correr
   `node herramientas/generar-sw.js` (actualiza la lista de `sw.js`).
 
+## Misión del día
+
+Arriba de todo en la portada: 5 retos cortitos de distintos juegos (una
+tabla, una palabra en inglés, una adivinanza, una palabra en portugués y una
+cuenta) y el chiste del día al final, con una racha 🔥 de días seguidos.
+Todos los días otra; se arma con la fecha (`js/mision-motor.js`) y se prueba
+con `node herramientas/probar-mision.js`.
+
 ## Mis tareas
 
 Las tareas del colegio, paso a paso con Capi: en cada paso se elige una

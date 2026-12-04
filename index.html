@@ -20,6 +20,21 @@
   </header>
 
   <main>
+    <!-- La misión del día: sin data-juego (no suma estrellas ni entra en
+         «Sigue donde te quedaste»); js/inicio.js le pinta la racha. -->
+    <section class="materia" id="mision" aria-labelledby="titulo-mision">
+      <h2 class="titulo-seccion" id="titulo-mision">Tu misión de hoy</h2>
+      <div class="juegos-hub">
+        <a class="juego-card color-menta" id="tarjeta-mision" href="juegos/mision.html">
+          <img class="icono-juego" src="img/iconos/mision.svg" alt="" />
+          <h3>Misión del día</h3>
+          <p>5 retos cortitos de distintos juegos y un chiste al final. Todos los días otra.</p>
+          <span class="progreso-card">¡Nueva cada día!</span>
+          <span class="jugar">Empezar →</span>
+        </a>
+      </div>
+    </section>
+
     <section class="materia" id="tareas" aria-labelledby="titulo-tareas">
       <h2 class="titulo-seccion" id="titulo-tareas">Tus tareas</h2>
       <div class="juegos-hub">
@@ -217,6 +232,7 @@
   </footer>
 
   <script src="js/comun.js"></script>
+  <script src="js/mision-motor.js"></script>
   <script src="js/inicio.js"></script>
 </body>
 </html>

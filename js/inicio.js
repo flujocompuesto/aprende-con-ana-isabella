@@ -113,3 +113,30 @@ if (totalEl && total > 0) {
     }
   });
 })();
+
+// Tarjeta de la Misión del día: si ya la hizo hoy y cuántos días seguidos
+// lleva (la cuenta la hace js/mision-motor.js con "aprende:mision").
+(() => {
+  const tarjeta = document.getElementById("tarjeta-mision");
+  if (!tarjeta || typeof Mision === "undefined") return;
+  let dias = {};
+  try {
+    dias = JSON.parse(localStorage.getItem("aprende:mision")) || {};
+  } catch {
+    dias = {};
+  }
+  const hoy = Mision.hoy();
+  const racha = Mision.racha(dias, hoy);
+  const seguidos = `🔥 ${racha} ${racha === 1 ? "día" : "días"} seguido${racha === 1 ? "" : "s"}`;
+  const etiqueta = tarjeta.querySelector(".progreso-card");
+  const boton = tarjeta.querySelector(".jugar");
+  if (Mision.hecha(dias, hoy)) {
+    const estrellas = Math.max(1, Math.min(3, Math.floor(Number(dias[hoy]) || 0)));
+    etiqueta.textContent = `✅ ¡Cumplida! ${"⭐".repeat(estrellas)} · ${seguidos}`;
+    boton.textContent = "Repetir →";
+  } else if (racha > 0) {
+    etiqueta.textContent = `${seguidos} · ¡Te falta la de hoy!`;
+  } else {
+    etiqueta.textContent = "¡Empieza hoy tu racha!";
+  }
+})();

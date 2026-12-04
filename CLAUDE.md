@@ -115,7 +115,8 @@ botón de Chrome/Android o los pasos de Safari en iPad/iPhone.
 - En el iPad la app instalada guarda sus datos aparte de Safari: puede abrir
   sin estrellas; se pasan con «Lleva tus estrellas».
 
-**Portada** (`index.html`, dic-2026): arriba «Tus tareas», después «Sigue
+**Portada** (`index.html`, dic-2026): arriba «Tu misión de hoy» (ver Misión
+del día), «Tus tareas», después «Sigue
 donde te quedaste» y los juegos por materia, cada una un `<section
 class="materia">` con su `.juegos-hub`: Números (números, tablas,
 fracciones, alcancía), Lectura y cuentos (cuentos, lectura, chistes),
@@ -186,7 +187,9 @@ local no.
 - Nota CSS importante: se agregó una regla global `[hidden]{display:none
   !important}` porque una clase con `display` (ej. `.acciones`) le ganaba al
   atributo `hidden` y dejaba visible un botón que debía ocultarse.
-- Juego "Inglés divertido" (`juegos/ingles-divertido.html` + `js/ingles.js`):
+- Juego "Inglés divertido" (`juegos/ingles-divertido.html` + `js/ingles.js`;
+  el vocabulario `TEMAS` vive aparte en `js/ingles-datos.js` desde dic-2026,
+  para que la Misión del día lo use sin cargar el juego):
   14 temas en vez de niveles (animales, colores, números, comida, cuerpo, mi
   mundo, acciones, ropa y, desde nov-2026, deportes, escuela, familia,
   emociones, espacio y de miedito; el progreso se guarda por tema) y el **Desafío
@@ -405,7 +408,7 @@ local no.
   caja más alta de cada multiplicación.
 - Herramientas de desarrollo en `herramientas/` (Node): generadores
   (problemas de ajedrez, mapa, la lista de `sw.js`, los íconos de la app) y
-  pruebas (ajedrez, chistes, `generar-sw.js --verificar`). Se suben con el resto
+  pruebas (ajedrez, chistes, misión, `generar-sw.js --verificar`). Se suben con el resto
   del repo (el deploy publica la raíz), pero ninguna página las usa.
 - **Mis tareas** (`juegos/tareas.html` + `js/tareas.js`, datos en
   `js/tareas-datos.js`; nov-2026): las tareas del colegio como un camino
@@ -448,5 +451,32 @@ local no.
   las 3 trampas de cada adivinanza NO pueden servir también como respuesta.
   `node herramientas/probar-chistes.js` lo revisa (ids, trampas,
   escondidas, que alcancen para una partida).
-- Los 16 juegos están completos. Si se agregan juegos nuevos, seguir el mismo
+- **Misión del día** (`juegos/mision.html`, dic-2026): el hábito de todos
+  los días, arriba de todo en la portada. 5 retos cortos con datos de otros
+  juegos (una tabla de multiplicar —de las que le cuestan en Tablas si hay
+  datos en `aprende:tablas`; si no, del 3 al 9—, una palabra en inglés con su
+  dibujo, una adivinanza, una palabra en portugués y una cuenta: suma con
+  llevada, resta pidiendo prestado o el número que falta, con los errores de
+  siempre como trampas) y al final el chiste del día y un enlace al problema
+  de ajedrez si no lo hizo. Si se equivoca prueba otra; suma la del primer
+  intento. Terminarla **siempre** da al menos 1 ⭐ y cuenta para la racha
+  (3 ⭐ permiten un error): lo que importa es hacerla todos los días.
+  - `js/mision-motor.js` (puro): todo sale de la **fecha** (el mismo día, la
+    misma misión aunque recargue). Cada lista se recorre en un orden mezclado
+    por vuelta (`delCiclo`), sin repetir hasta usarlas todas ni dos días
+    seguidos. Las trampas del portugués se comparan por sentido («hola» y
+    «hola (entre amigos)» no van juntas). Carga sus datos recién al armar la
+    misión, así la portada lo usa solo para la racha.
+  - `js/mision.js` (pantalla). Guarda `aprende:mision` = { "AAAA-MM-DD":
+    estrellas } (la mejor de cada día); la **racha se calcula** (sigue viva
+    si la hizo hoy o ayer) y `progreso.js` junta los días al pasar el
+    progreso. No suma a `aprende:progreso` ni toca `aprende:tablas`. La
+    tarjeta de la portada no tiene `data-juego` (`inicio.js` le pinta
+    «✅ ¡Cumplida!» o la racha).
+  - `node herramientas/probar-mision.js`: 400 días seguidos (con y sin datos
+    de Tablas): 4 opciones distintas con la correcta de verdad, la misma
+    misión al repetir el día, nada dos días seguidos, y la racha en cambios
+    de mes, de año y bisiesto. Correrlo al tocar los datos de inglés,
+    portugués, chistes o adivinanzas.
+- Los 16 juegos y la Misión del día están completos. Si se agregan juegos nuevos, seguir el mismo
   patrón (página en `juegos/` + script en `js/` + tarjeta en index.html).

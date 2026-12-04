@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misión del día — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#f0b93b" />
+  <link rel="icon" href="../img/app/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../img/app/icono-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="Aprende" />
+</head>
+<body class="pagina-mision">
+  <header class="hero">
+    <h1>Misión del día</h1>
+    <p id="fecha-mision">Cinco retos cortitos, todos los días otros.</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+    <!-- Antes de empezar: la racha y lo que trae la misión de hoy -->
+    <section id="pantalla-inicio" class="juego">
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div id="saludo-mision"></div>
+      </div>
+      <p id="racha-inicio" class="racha-mision"></p>
+      <div id="semana-inicio" class="semana" aria-label="Los últimos 7 días"></div>
+      <ul id="lista-retos" class="lista-retos" aria-label="Los retos de hoy"></ul>
+      <div class="acciones">
+        <button id="btn-empezar" class="boton ejecutar">¡Empezar la misión!</button>
+      </div>
+    </section>
+
+    <!-- Un reto -->
+    <section id="pantalla-reto" class="juego" hidden>
+      <div class="barra-superior">
+        <button class="volver-juego" id="btn-salir" aria-label="Salir de la misión">←</button>
+        <span id="aciertos-mision" class="puntos">Aciertos: 0</span>
+        <span id="contador-mision" class="contador">1/5</span>
+      </div>
+      <span id="etiqueta-mision" class="etiqueta-reto"></span>
+      <div id="capi-mision" class="capi-reto" aria-hidden="true"></div>
+      <div id="enunciado-mision" class="enunciado"></div>
+      <div id="opciones-mision" class="opciones"></div>
+      <p id="mensaje-mision" class="mensaje-juego"></p>
+      <div class="acciones">
+        <button id="btn-oir" class="boton quitar" hidden>🔊 Escuchar</button>
+        <button id="btn-siguiente" class="boton siguiente" hidden>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Misión cumplida: estrellas, racha y el chiste del día -->
+    <section id="pantalla-fin" class="juego" hidden>
+      <div id="fin-estrellas" class="fin-estrellas">⭐⭐⭐</div>
+      <h2>¡Misión cumplida!</h2>
+      <p id="fin-resumen" class="fin-puntaje"></p>
+      <p id="fin-racha" class="racha-mision"></p>
+      <div id="semana-fin" class="semana" aria-label="Los últimos 7 días"></div>
+
+      <article class="tarjeta-chiste chiste-del-dia">
+        <p class="pista-suave">El chiste del día</p>
+        <div id="capi-chiste" class="capi-chiste" aria-hidden="true"></div>
+        <p id="pregunta-chiste" class="pregunta-chiste"></p>
+        <div id="remate-chiste" class="remate-chiste" hidden></div>
+        <div class="acciones">
+          <button id="btn-revelar" class="boton siguiente">Ver respuesta</button>
+        </div>
+      </article>
+
+      <p id="extra-ajedrez" class="enlace-progreso" hidden><a href="ajedrez.html">🧩 ¿Y el problema de ajedrez de hoy? ¡Te espera!</a></p>
+
+      <div class="acciones">
+        <button id="btn-otra-vez" class="boton ejecutar">Repetir la misión</button>
+        <button id="btn-inicio" class="boton siguiente">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="../js/comun.js"></script>
+  <script src="../js/capi-rival.js"></script>
+  <script src="../js/ingles-datos.js"></script>
+  <script src="../js/portugues-unidades.js"></script>
+  <script src="../js/chistes-datos.js"></script>
+  <script src="../js/mision-motor.js"></script>
+  <script src="../js/mision.js"></script>
+</body>
+</html>

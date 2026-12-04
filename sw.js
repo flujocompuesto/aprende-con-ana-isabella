@@ -26,7 +26,7 @@ const HOSTS_LETRAS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 // sw.js nuevo y lo vuelve a instalar (los archivos se refrescan solos al
 // usarlos con internet; la lista solo dice qué se baja de una).
 // <generado por herramientas/generar-sw.js: no editar a mano>
-const VERSION = "5062bad787";
+const VERSION = "fea23f5ea0";
 const LETRAS_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@500;700;800&display=swap";
 const ARCHIVOS = [
   "index.html",
@@ -41,6 +41,7 @@ const ARCHIVOS = [
   "juegos/geografia.html",
   "juegos/ingles-divertido.html",
   "juegos/memoria-perritos.html",
+  "juegos/mision.html",
   "juegos/numeros-magicos.html",
   "juegos/portugues.html",
   "juegos/robotica.html",
@@ -67,12 +68,15 @@ const ARCHIVOS = [
   "js/cuentos.js",
   "js/fracciones.js",
   "js/geografia.js",
+  "js/ingles-datos.js",
   "js/ingles.js",
   "js/inicio.js",
   "js/leccion-01.js",
   "js/lectura.js",
   "js/mapa-mundo.js",
   "js/memoria.js",
+  "js/mision-motor.js",
+  "js/mision.js",
   "js/numeros.js",
   "js/portugues-unidades.js",
   "js/portugues.js",
@@ -99,6 +103,7 @@ const ARCHIVOS = [
   "img/iconos/foco.svg",
   "img/iconos/ingles.svg",
   "img/iconos/libro.svg",
+  "img/iconos/mision.svg",
   "img/iconos/mundo.svg",
   "img/iconos/peon.svg",
   "img/iconos/perro.svg",

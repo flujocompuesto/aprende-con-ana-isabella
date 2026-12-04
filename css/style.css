@@ -3008,3 +3008,42 @@ footer {
   border-radius: 14px;
   font-size: 0.95rem;
 }
+
+/* ====== Misión del día ====== */
+.racha-mision {
+  margin: 14px 0 8px;
+  text-align: center;
+  font-family: var(--letra-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+/* La semana: 7 círculos (el último es hoy) con ✓ en los días cumplidos. */
+.semana { display: flex; justify-content: center; gap: 5px; margin: 6px 0 16px; }
+.dia-semana {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 0 0 34px; height: 46px; border: 2px solid #d8c9ae; border-radius: 10px; background: var(--tarjeta);
+  font-family: var(--letra-titulos); font-weight: 700; line-height: 1.1;
+}
+.dia-semana .dia-letra { font-size: 0.85rem; color: #8a7a66; }
+.dia-semana .dia-marca { font-size: 1.05rem; min-height: 1.2em; color: #fff; }
+.dia-semana.hecha { background: var(--color-exito); border-color: var(--tinta); }
+.dia-semana.hecha .dia-letra { color: #fff; }
+.dia-semana.hoy { border: 2.5px solid var(--tinta); box-shadow: var(--sombra-tinta); }
+.lista-retos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  list-style: none; padding: 0; margin: 4px 0 18px;
+}
+.lista-retos li {
+  padding: 4px 12px; border: 2px solid var(--tinta); border-radius: 999px;
+  background: #dcedeb; font-weight: 700; font-size: 0.92rem;
+}
+.pagina-mision .etiqueta-reto { display: table; margin: 0 auto 6px; }
+.capi-reto { width: 78px; margin: 0 auto 4px; }
+.capi-reto svg { width: 100%; height: auto; display: block; }
+.pagina-mision .enunciado { min-height: 90px; margin-bottom: 14px; }
+.pregunta-mision { margin: 0; font-size: 1.3rem; font-weight: 700; text-align: center; }
+.cuenta-mision {
+  margin: 0; font-family: var(--letra-titulos); font-weight: 800;
+  font-size: clamp(2.2rem, 10vw, 3rem); color: var(--color-primario-oscuro);
+}
+.chiste-del-dia { margin-top: 18px; }

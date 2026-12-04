@@ -84,6 +84,13 @@ function combinar(clave, aqui, llega) {
       coordenadas: maximo(aqui.coordenadas, llega.coordenadas),
     };
   }
+  if (clave === "aprende:mision") {
+    // Misión del día ({ "AAAA-MM-DD": estrellas }): todos los días, la mejor
+    // de cada uno. La racha sale de acá sola.
+    const res = { ...aqui };
+    for (const [dia, estrellas] of Object.entries(llega)) res[dia] = maximo(res[dia], estrellas);
+    return res;
+  }
   if (clave === "aprende:tablas") {
     // Cada multiplicación: lo más avanzado.
     const res = { ...aqui };
