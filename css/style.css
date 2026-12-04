@@ -3047,3 +3047,64 @@ footer {
   font-size: clamp(2.2rem, 10vw, 3rem); color: var(--color-primario-oscuro);
 }
 .chiste-del-dia { margin-top: 18px; }
+
+/* ====== Ortografía ====== */
+.pagina-ortografia .etiqueta-reto { display: table; margin: 0 auto 8px; }
+.pista-orto { margin: 0 0 10px; text-align: center; font-size: 1.15rem; font-weight: 700; }
+.palabra-hueco {
+  margin: 0; font-family: var(--letra-titulos); font-weight: 800; letter-spacing: 1px;
+  font-size: clamp(2.2rem, 11vw, 3.2rem); color: var(--tinta);
+}
+.hueco-letra {
+  display: inline-block; min-width: 1.1em; margin: 0 2px; padding: 0 4px; text-align: center;
+  border: 3px dashed var(--naranja); border-radius: 10px; color: var(--naranja); background: #fff6e8;
+}
+.hueco-letra.lleno { border-style: solid; border-color: var(--color-exito); color: var(--color-exito); background: #dcefd9; }
+/* Las letras para elegir, en fila y grandes. */
+.opciones.opciones-letras { grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); max-width: 360px; }
+.opcion.opcion-letra { font-family: var(--letra-titulos); font-size: 2rem; padding: 10px; }
+.truco-regla {
+  max-width: 460px; margin: 6px auto 0; padding: 10px 14px; text-align: left;
+  background: #fff6d8; border: 2px solid var(--tinta); border-radius: 12px; font-size: 0.98rem;
+}
+.para-repasar {
+  max-width: 480px; margin: 10px auto 0; padding: 10px 16px; text-align: left;
+  background: var(--tarjeta); border: 2px dashed #c9a43a; border-radius: 14px;
+}
+.para-repasar h3 { margin: 4px 0 6px; }
+.para-repasar p { margin: 0 0 10px; font-size: 0.98rem; }
+
+/* ====== Ciencias naturales ====== */
+.temas-ciencias { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.tema-ciencias {
+  display: grid; grid-template-columns: 52px 1fr; grid-template-areas: "icono nombre" "icono detalle" "icono estrellas";
+  align-items: center; column-gap: 12px; row-gap: 2px; text-align: left; padding: 12px 14px; cursor: pointer;
+  border: 2.5px solid var(--tinta); border-radius: 16px; box-shadow: 4px 4px 0 var(--tinta); color: var(--tinta);
+}
+.tema-ciencias:hover { transform: translate(-1px, -2px); }
+.tema-ciencias .icono-tema { grid-area: icono; font-size: 2.3rem; line-height: 1; text-align: center; }
+.tema-ciencias .nombre { grid-area: nombre; font-family: var(--letra-titulos); font-weight: 800; font-size: 1.12rem; }
+.tema-ciencias .detalle { grid-area: detalle; font-family: "Andika", system-ui, sans-serif; font-size: 0.88rem; }
+.tema-ciencias .estrellas-tema { grid-area: estrellas; font-size: 0.9rem; }
+.pagina-ciencias .etiqueta-reto { display: table; margin: 0 auto 8px; }
+.pregunta-ciencias { margin: 0 0 14px; text-align: center; font-size: 1.25rem; font-weight: 700; }
+.opciones.opciones-vf { grid-template-columns: 1fr 1fr; }
+.cosa-clasifica {
+  max-width: 360px; margin: 0 auto 14px; padding: 12px 16px; text-align: center;
+  background: #fff6d8; border: 2.5px solid var(--tinta); border-radius: 14px; box-shadow: var(--sombra-tinta);
+  font-family: var(--letra-titulos); font-weight: 800; font-size: 1.35rem;
+}
+.cosa-clasifica .cuenta { display: block; font-family: "Andika", system-ui, sans-serif; font-weight: 700; font-size: 0.85rem; color: #8a7a66; }
+.chips-grupo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+.chips-grupo:empty { display: none; }
+.chips-grupo span { font-size: 0.85rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #dcefd9; border: 1.5px solid var(--color-exito); }
+.orden-elegido { max-width: 320px; margin: 0 auto 12px; padding-left: 28px; text-align: left; font-weight: 700; font-size: 1.1rem; }
+.orden-elegido:empty { display: none; }
+.orden-elegido li { padding: 4px 0; color: var(--color-exito); }
+.dato-ciencias {
+  max-width: 460px; margin: 8px auto 0; padding: 10px 14px; text-align: left;
+  background: #e8f3f0; border: 2px solid var(--tinta); border-radius: 12px; font-size: 1rem;
+}
+/* Las palabras y oraciones para elegir, con la letra para aprender a leer
+   (en la de títulos se distinguen menos las letras). */
+.pagina-ortografia .opcion:not(.opcion-letra) { font-family: "Andika", system-ui, sans-serif; font-size: 1.25rem; }

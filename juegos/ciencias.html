@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciencias naturales — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#f0b93b" />
+  <link rel="icon" href="../img/app/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../img/app/icono-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="Aprende" />
+</head>
+<body class="pagina-ciencias">
+  <header class="hero">
+    <h1>Ciencias naturales</h1>
+    <p>El cuerpo, los animales, las plantas, el agua y el espacio. ¡Investiga con Capi!</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+    <!-- Elegir tema -->
+    <section id="pantalla-temas" class="juego">
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div>Elige un tema. Hay preguntas, verdadero o falso, cosas para <strong>clasificar</strong> y pasos para <strong>ordenar</strong>. ¡Y después de cada una te cuento un dato curioso!</div>
+      </div>
+      <div id="temas-ciencias" class="temas-ciencias" data-juego="ciencias"></div>
+    </section>
+
+    <!-- Jugar -->
+    <section id="pantalla-juego" class="juego" hidden>
+      <div class="barra-superior">
+        <button class="volver-juego" id="btn-salir" aria-label="Salir">←</button>
+        <span id="aciertos" class="puntos">Aciertos: 0</span>
+        <span id="contador" class="contador">1/8</span>
+      </div>
+      <span id="etiqueta-ciencias" class="etiqueta-reto"></span>
+      <p id="pregunta-ciencias" class="pregunta-ciencias"></p>
+      <div id="zona-reto" class="zona-reto"></div>
+      <p id="mensaje-ciencias" class="mensaje-juego"></p>
+      <p id="dato-ciencias" class="dato-ciencias" hidden></p>
+      <div class="acciones">
+        <button id="btn-siguiente" class="boton siguiente" hidden>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Fin -->
+    <section id="pantalla-fin" class="juego" hidden>
+      <div id="fin-estrellas" class="fin-estrellas">⭐⭐⭐</div>
+      <h2 id="fin-felicitacion">¡Muy bien!</h2>
+      <p id="fin-resumen" class="fin-puntaje"></p>
+      <p id="fin-record" class="fin-record" hidden></p>
+      <div class="acciones">
+        <button id="btn-otra-vez" class="boton ejecutar">Otra vez</button>
+        <button id="btn-temas" class="boton siguiente">Elegir otro tema</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="../js/comun.js"></script>
+  <script src="../js/ciencias-datos.js"></script>
+  <script src="../js/ciencias.js"></script>
+</body>
+</html>

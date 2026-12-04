@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ortografía: una tarjeta con la letra «á» y un lápiz. -->
+  <g stroke="#2b2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="8" width="38" height="46" rx="6" fill="#f4bccb"/>
+    <circle cx="24" cy="38" r="8" fill="#fffdf8" stroke-width="3.6"/>
+    <path d="M32 29 v17" fill="none" stroke-width="3.6"/>
+    <path d="M25 22 l8 -8" fill="none" stroke="#d65a46" stroke-width="4.4"/>
+    <path d="M54 28 l6 6 l-16 16 l-8 2 l2 -8 z" fill="#f0b93b"/>
+    <path d="M50 32 l6 6" fill="none" stroke-width="2.4"/>
+  </g>
+</svg>

@@ -26,7 +26,7 @@ const HOSTS_LETRAS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 // sw.js nuevo y lo vuelve a instalar (los archivos se refrescan solos al
 // usarlos con internet; la lista solo dice qué se baja de una).
 // <generado por herramientas/generar-sw.js: no editar a mano>
-const VERSION = "fea23f5ea0";
+const VERSION = "29e4775f04";
 const LETRAS_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@500;700;800&display=swap";
 const ARCHIVOS = [
   "index.html",
@@ -36,6 +36,7 @@ const ARCHIVOS = [
   "juegos/aventura-lectura.html",
   "juegos/banderas-del-mundo.html",
   "juegos/chistes.html",
+  "juegos/ciencias.html",
   "juegos/cuentos.html",
   "juegos/fracciones-divertidas.html",
   "juegos/geografia.html",
@@ -43,6 +44,7 @@ const ARCHIVOS = [
   "juegos/memoria-perritos.html",
   "juegos/mision.html",
   "juegos/numeros-magicos.html",
+  "juegos/ortografia.html",
   "juegos/portugues.html",
   "juegos/robotica.html",
   "juegos/tablas.html",
@@ -63,6 +65,8 @@ const ARCHIVOS = [
   "js/capi-rival.js",
   "js/chistes-datos.js",
   "js/chistes.js",
+  "js/ciencias-datos.js",
+  "js/ciencias.js",
   "js/comun.js",
   "js/cuentos-datos.js",
   "js/cuentos.js",
@@ -78,6 +82,8 @@ const ARCHIVOS = [
   "js/mision-motor.js",
   "js/mision.js",
   "js/numeros.js",
+  "js/ortografia-datos.js",
+  "js/ortografia.js",
   "js/portugues-unidades.js",
   "js/portugues.js",
   "js/progreso.js",
@@ -99,12 +105,14 @@ const ARCHIVOS = [
   "img/iconos/alcancia.svg",
   "img/iconos/bandera.svg",
   "img/iconos/camara.svg",
+  "img/iconos/ciencias.svg",
   "img/iconos/cuento.svg",
   "img/iconos/foco.svg",
   "img/iconos/ingles.svg",
   "img/iconos/libro.svg",
   "img/iconos/mision.svg",
   "img/iconos/mundo.svg",
+  "img/iconos/ortografia.svg",
   "img/iconos/peon.svg",
   "img/iconos/perro.svg",
   "img/iconos/pizza.svg",

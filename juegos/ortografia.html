@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ortografía — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#f0b93b" />
+  <link rel="icon" href="../img/app/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../img/app/icono-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="Aprende" />
+</head>
+<body class="pagina-ortografia">
+  <header class="hero">
+    <h1>Ortografía con Capi</h1>
+    <p>¿Con b o con v? ¿Lleva tilde? Elige bien y aprende el truco de cada regla.</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+    <!-- Elegir nivel -->
+    <section id="pantalla-niveles" class="juego">
+      <div class="burbuja">
+        <img class="guia" src="../img/capibara.svg" alt="Capi" />
+        <div>Elige cómo se escribe cada palabra. Si te equivocas, prueba otra. Después de cada una te cuento <strong>el truco</strong> para no olvidarla.</div>
+      </div>
+      <h2>Elige tu nivel</h2>
+      <p>Cada partida tiene 10 palabras. Suma la que aciertas al primer intento.</p>
+      <div class="niveles" data-juego="ortografia">
+        <button class="nivel facil" data-nivel="facil">
+          <span class="emoji">●○○</span>
+          <span class="nombre">Fácil</span>
+          <span class="detalle">b, v, h y mayúsculas</span>
+        </button>
+        <button class="nivel intermedio" data-nivel="medio" data-requiere="facil">
+          <span class="emoji">●●○</span>
+          <span class="nombre">Medio</span>
+          <span class="detalle">g, j, ll, y, c, s y z <span class="candado-nivel">· 🔒 Gana una estrella en Fácil</span></span>
+        </button>
+        <button class="nivel dificil" data-nivel="dificil" data-requiere="medio">
+          <span class="emoji">●●●</span>
+          <span class="nombre">Difícil</span>
+          <span class="detalle">Las tildes <span class="candado-nivel">· 🔒 Gana una estrella en Medio</span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Jugar -->
+    <section id="pantalla-juego" class="juego" hidden>
+      <div class="barra-superior">
+        <button class="volver-juego" id="btn-salir" aria-label="Salir">←</button>
+        <span id="aciertos" class="puntos">Aciertos: 0</span>
+        <span id="contador" class="contador">1/10</span>
+      </div>
+      <span id="etiqueta-regla" class="etiqueta-reto"></span>
+      <p id="pista-orto" class="pista-orto"></p>
+      <div id="enunciado-orto" class="enunciado"></div>
+      <div id="opciones-orto" class="opciones"></div>
+      <p id="mensaje-orto" class="mensaje-juego"></p>
+      <p id="truco-regla" class="truco-regla" hidden></p>
+      <div class="acciones">
+        <button id="btn-siguiente" class="boton siguiente" hidden>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Fin -->
+    <section id="pantalla-fin" class="juego" hidden>
+      <div id="fin-estrellas" class="fin-estrellas">⭐⭐⭐</div>
+      <h2 id="fin-felicitacion">¡Muy bien!</h2>
+      <p id="fin-resumen" class="fin-puntaje"></p>
+      <p id="fin-record" class="fin-record" hidden></p>
+      <div id="para-repasar" class="para-repasar" hidden></div>
+      <div class="acciones">
+        <button id="btn-otra-vez" class="boton ejecutar">Otra vez</button>
+        <button id="btn-niveles" class="boton siguiente">Elegir nivel</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="../js/comun.js"></script>
+  <script src="../js/ortografia-datos.js"></script>
+  <script src="../js/ortografia.js"></script>
+</body>
+</html>
