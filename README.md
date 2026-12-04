@@ -13,6 +13,11 @@ anteriores.
 En línea: https://aprende-con-ana-isabella.pages.dev (se publica solo con
 cada cambio en `main`). En local basta con abrir `index.html`.
 
+Se puede **instalar como app** en la tablet o el celular (en Chrome, «Pon a
+Capi en la pantalla de inicio» al final de la portada; en el iPad, Safari →
+Compartir → Agregar a inicio) y funciona **sin internet**, menos las
+banderas y el ajedrez en línea.
+
 ## Estructura
 
 - `index.html` — página de inicio: las tareas, «Sigue donde te quedaste» y
@@ -25,6 +30,9 @@ cada cambio en `main`). En local basta con abrir `index.html`.
 - `js/inicio.js` — arma «Sigue donde te quedaste» y muestra el progreso en
   la página de inicio.
 - `js/` — la lógica de cada juego (un archivo por juego).
+- `manifest.webmanifest`, `sw.js` y `img/app/` — la app instalable y sin
+  internet. Después de agregar o borrar archivos, correr
+  `node herramientas/generar-sw.js` (actualiza la lista de `sw.js`).
 
 ## Mis tareas
 
@@ -119,3 +127,6 @@ en inglés. Las tareas se agregan en `js/tareas-datos.js`.
 3. Agrega su tarjeta en `index.html`, dentro de la materia que le toca
    (`<section class="materia">`), con `data-juego="mi-juego"` y `data-max`
    (estrellas máximas) para que se vea el progreso.
+4. Corre `node herramientas/generar-sw.js` para que también funcione sin
+   internet (y revisa que la página nueva tenga las etiquetas de la app en
+   el `<head>`, copiadas de otra).

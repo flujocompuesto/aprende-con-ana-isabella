@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aprende con Ana Isabella</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#f0b93b" />
+  <link rel="icon" href="img/app/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/app/icono-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="Aprende" />
 </head>
 <body>
   <header class="hero hero-home" data-sin-mascota>
@@ -193,6 +198,18 @@
     </section>
 
     <p class="enlace-progreso"><a href="progreso.html">🔄 ¿Juegas en otro aparato? Lleva tus estrellas</a></p>
+
+    <!-- Instalar como app: lo muestra js/inicio.js solo si este navegador
+         puede (Chrome/Android con su botón; iPad/iPhone con los pasos). -->
+    <div id="instalar" class="instalar" hidden>
+      <p class="enlace-progreso"><button id="btn-instalar" class="enlace-boton">📲 Pon a Capi en la pantalla de inicio</button></p>
+      <p id="instalar-pasos" class="instalar-pasos" hidden>
+        Con papá: abre esta página en <strong>Safari</strong>, toca el botón
+        <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) y elige
+        <strong>Agregar a inicio</strong>. Se abre como una app y funciona sin internet.
+        Si al abrirla no están tus estrellas, pásalas con «Lleva tus estrellas».
+      </p>
+    </div>
   </main>
 
   <footer>

@@ -72,3 +72,44 @@ if (totalEl && total > 0) {
     if (diario.dia !== fecha(hoy)) etiqueta.textContent += " · 🧩 ¡Problema del día!";
   });
 })();
+
+// «Pon a Capi en la pantalla de inicio»: instalar el sitio como app (sw.js +
+// manifest.webmanifest). Chrome y Android avisan que se puede con el evento
+// beforeinstallprompt y abren su ventana de instalar; el iPad y el iPhone no
+// tienen botón, así que se muestran los pasos de Safari. Ya instalada (o en
+// un navegador que no puede), no se muestra nada.
+(() => {
+  const caja = document.getElementById("instalar");
+  const boton = document.getElementById("btn-instalar");
+  const pasos = document.getElementById("instalar-pasos");
+  if (!caja || !boton) return;
+  const instalada =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (instalada) return;
+  // El iPad nuevo dice ser una Mac («Macintosh»): se reconoce porque tiene
+  // pantalla táctil (las Mac no).
+  const ua = navigator.userAgent;
+  const esApple = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  let pedido = null;
+
+  window.addEventListener("beforeinstallprompt", (evento) => {
+    evento.preventDefault();
+    pedido = evento;
+    caja.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    caja.hidden = true;
+  });
+  if (esApple) caja.hidden = false;
+
+  boton.addEventListener("click", async () => {
+    if (pedido) {
+      pedido.prompt();
+      const { outcome } = await pedido.userChoice;
+      if (outcome === "accepted") caja.hidden = true;
+      pedido = null;
+    } else if (pasos) {
+      pasos.hidden = !pasos.hidden;
+    }
+  });
+})();

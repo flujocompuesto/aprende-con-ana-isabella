@@ -37,7 +37,8 @@ con IA.** Ivan lo pidió explícitamente. Reglas:
 - HTML/CSS/JS puro, sin build ni frameworks. Debe abrirse directo en el
   navegador o servirse con GitHub Pages / Cloudflare Pages.
 - Dependencias externas: imágenes de banderas (flagcdn.com) y las dos
-  letras de Google Fonts.
+  letras de Google Fonts (que la app guarda para usar sin internet; ver
+  «App instalable»).
 - Única parte con servidor: el ajedrez **en línea** (Pages Functions en
   `functions/api/partida/` + la D1 `aprende-partidas`, binding `DB` en
   `wrangler.toml`; esquema en `migraciones/`, se aplica con
@@ -79,7 +80,38 @@ dispositivos y se pierde si se borran los datos del sitio.
 hidden>` en la pantalla final, llamar `Aprende.finDePartida(...)`, y en
 `index.html` poner su tarjeta **dentro de la materia que le toca** (ver
 «Portada» abajo) con `data-juego` + `data-max` (estrellas máximas) y un
-`<span class="progreso-card">` — `js/inicio.js` pinta el progreso.
+`<span class="progreso-card">` — `js/inicio.js` pinta el progreso. Copiar
+el `<head>` de otra página (trae las etiquetas de la app) y correr
+`node herramientas/generar-sw.js` para que el juego también funcione sin
+internet.
+
+**App instalable y sin internet** (dic-2026): `manifest.webmanifest` +
+`sw.js` (service worker, lo registra `comun.js` solo en http/https; abriendo
+los archivos directo no hace nada). En la tablet se instala como app con el
+ícono de Capi (`img/app/`: `icono.svg` y sus PNG, que salen de
+`sh herramientas/generar-iconos.sh`, con Chrome sin ventana y `sips`). La
+portada muestra «Pon a Capi en la pantalla de inicio» solo si se puede:
+botón de Chrome/Android o los pasos de Safari en iPad/iPhone.
+- **Primero la red**: con internet todo se ve como antes (cada push se ve
+  al recargar) y cada respuesta se guarda; sin internet, o si la red tarda
+  más de 4 s, sale la copia guardada. Al instalarse baja las 19 páginas y
+  todo lo que cargan (~1 MB) más las letras de Google Fonts (solo latin y
+  latin-ext). Sin internet funciona todo menos las **banderas** (imágenes de
+  flagcdn.com, no se guardan) y el **ajedrez en línea** (`/api/`, nunca pasa
+  por el caché).
+- Cloudflare redirige `/juegos/x.html` → `/juegos/x` (308): el caché guarda
+  las páginas sin `.html` y una respuesta redirigida se guarda limpia (si
+  no, el navegador no la acepta para abrir una página). Por eso se prueba
+  con `ana-wrangler` (que redirige igual), no con `ana-static`.
+- **La lista de archivos (`ARCHIVOS` en `sw.js`) es generada**: después de
+  agregar, renombrar o borrar una página, script, estilo o imagen, correr
+  `node herramientas/generar-sw.js`. Con `--verificar` (antes de publicar,
+  como las otras pruebas) revisa que la lista esté al día, que cada página
+  tenga las etiquetas de la app en el `<head>` (manifest, theme-color,
+  icon, apple-touch-icon: **copiarlas en cada página nueva**) y que todo lo
+  que cargan las páginas exista.
+- En el iPad la app instalada guarda sus datos aparte de Safari: puede abrir
+  sin estrellas; se pasan con «Lleva tus estrellas».
 
 **Portada** (`index.html`, dic-2026): arriba «Tus tareas», después «Sigue
 donde te quedaste» y los juegos por materia, cada una un `<section
@@ -370,7 +402,8 @@ local no.
   **combina**, nunca se pisa: mejores estrellas, la racha más reciente, la
   caja más alta de cada multiplicación.
 - Herramientas de desarrollo en `herramientas/` (Node): generadores
-  (problemas de ajedrez, mapa) y pruebas (ajedrez, chistes). Se suben con el resto
+  (problemas de ajedrez, mapa, la lista de `sw.js`, los íconos de la app) y
+  pruebas (ajedrez, chistes, `generar-sw.js --verificar`). Se suben con el resto
   del repo (el deploy publica la raíz), pero ninguna página las usa.
 - **Mis tareas** (`juegos/tareas.html` + `js/tareas.js`, datos en
   `js/tareas-datos.js`; nov-2026): las tareas del colegio como un camino

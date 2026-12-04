@@ -297,6 +297,17 @@ const Aprende = (() => {
       .map(([r]) => r);
   }
 
+  // ---- App instalable y sin internet (sw.js) ----
+  // Solo en http(s): abriendo los archivos directo (file://) no hay service
+  // worker y todo sigue funcionando igual.
+  function registrarApp() {
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register(new URL("sw.js", RAIZ).href).catch(() => {});
+    });
+  }
+  registrarApp();
+
   const alCargar = () => {
     ponerMascota();
     ponerBotonSonido();
