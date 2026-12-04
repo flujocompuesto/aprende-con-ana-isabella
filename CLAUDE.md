@@ -83,7 +83,22 @@ hidden>` en la pantalla final, llamar `Aprende.finDePartida(...)`, y en
 `<span class="progreso-card">` — `js/inicio.js` pinta el progreso. Copiar
 el `<head>` de otra página (trae las etiquetas de la app) y correr
 `node herramientas/generar-sw.js` para que el juego también funcione sin
-internet.
+internet. `finDePartida` también anota la partida para el resumen de papá;
+si el juego sabe en qué se equivocó (una palabra, una regla), que llame
+`Aprende.anotarFallos("juego", ["cosa corta", …])` al terminar.
+
+**Registro de actividad** (`aprende:actividad`, dic-2026, en `comun.js`): día
+por día, las páginas de `juegos/` y `lecciones/` que se abrieron
+(`abiertas`, por ruta) y por juego las partidas, estrellas, `bajas` (partidas
+de 1 ⭐ o menos), cada nivel y los `fallos` ({cosa: veces}, máx. 40 por juego
+y día). Lo anotan `finDePartida` (todos los juegos), `Aprende.anotarPartida`
+(la Misión, que no suma estrellas) y `Aprende.anotarFallos` (hoy: Tablas
+«3 × 7», Inglés «dog = perro», Ortografía la regla, Ciencias la pregunta y
+la Misión el tipo de reto). Solo las últimas **4 semanas**; fecha del aparato
+(nunca UTC); todo dentro de try/catch para que nunca rompa un juego.
+`progreso.html` lo lleva y lo junta quedándose con el **mayor** de cada
+contador (`combinarMaximos`), así cargar dos veces el mismo código no suma
+dos veces. No se anota el tiempo jugado (no se pidió).
 
 **App instalable y sin internet** (dic-2026): `manifest.webmanifest` +
 `sw.js` (service worker, lo registra `comun.js` solo en http/https; abriendo
@@ -119,8 +134,9 @@ botón de Chrome/Android o los pasos de Safari en iPad/iPhone.
 del día), «Tus tareas», después «Sigue
 donde te quedaste» y los juegos por materia, cada una un `<section
 class="materia">` con su `.juegos-hub`: Números (números, tablas,
-fracciones, alcancía), Lectura y cuentos (cuentos, lectura, chistes),
-Idiomas (inglés, portugués), El mundo (geografía, banderas), Robots y
+fracciones, alcancía), Lectura y escritura (cuentos, lectura, chistes,
+ortografía), Idiomas (inglés, portugués), El mundo y la ciencia (geografía,
+banderas, ciencias), Robots y
 tecnología (robot, robótica, videos) y Juegos de mente (ajedrez, memoria).
 Las tarjetas son filas (ícono, nombre, descripción, estrellas y una
 flecha): 1 columna en el celular (sin la descripción) y 2 en la tablet y la
@@ -408,7 +424,8 @@ local no.
   caja más alta de cada multiplicación.
 - Herramientas de desarrollo en `herramientas/` (Node): generadores
   (problemas de ajedrez, mapa, la lista de `sw.js`, los íconos de la app) y
-  pruebas (ajedrez, chistes, misión, `generar-sw.js --verificar`). Se suben con el resto
+  pruebas (ajedrez, chistes, misión, ortografía, ciencias, resumen,
+  `generar-sw.js --verificar`). Antes de publicar: todas con «TODO BIEN». Se suben con el resto
   del repo (el deploy publica la raíz), pero ninguna página las usa.
 - **Mis tareas** (`juegos/tareas.html` + `js/tareas.js`, datos en
   `js/tareas-datos.js`; nov-2026): las tareas del colegio como un camino
@@ -478,5 +495,45 @@ local no.
     misión al repetir el día, nada dos días seguidos, y la racha en cambios
     de mes, de año y bisiesto. Correrlo al tocar los datos de inglés,
     portugués, chistes o adivinanzas.
-- Los 16 juegos y la Misión del día están completos. Si se agregan juegos nuevos, seguir el mismo
+- "Ortografía" (`juegos/ortografia.html` + `js/ortografia.js`, datos en
+  `js/ortografia-datos.js`; dic-2026). 3 niveles con candado: b, v, h, m
+  antes de b/p y mayúsculas → g, j, ll, y, c, s, z → tildes. 10 por partida
+  (como mucho 3 de la misma regla); después de contestar, el truco de la
+  regla (`REGLAS_ORTO`), y al final «Para repasar» con lo que le costó.
+  Progreso `ortografia` → nivel, máximo 9 ⭐. Ejercicios `hueco` (la
+  palabra con «_» y letras) y `elige` (2 o 3 formas). **Regla de oro: solo
+  una forma puede existir**: nada de homófonos (vaca/baca, ola/hola,
+  taza/tasa, rayo/rallo) ni de palabras que sin tilde son otra (inglés,
+  número, bebé, río, frío, máquina, último, dólar, papá). Cada uno tiene una
+  pista (dibujo y qué es). Mayúsculas con los personajes de Capi y lugares
+  genéricos; días, meses e idiomas en minúscula. `node
+  herramientas/probar-ortografia.js` lo revisa contra la lista `EXISTEN`
+  (agregar ahí las que aparezcan), saca la tilde de la regla (`acento`:
+  aguda, llana, esdrujula, hiato) y comprueba que esté en la sílaba que
+  corresponde. Se probó que atrapa errores puestos a propósito.
+- "Ciencias naturales" (`juegos/ciencias.html` + `js/ciencias.js`, datos en
+  `js/ciencias-datos.js`; dic-2026). 5 temas sin candado (cuerpo, animales,
+  plantas, agua y materia, Tierra y espacio), 8 retos por partida de 13–14
+  por tema: pregunta, verdadero o falso, clasificar (una cosa por vez a su
+  grupo) y ordenar (tocar los pasos en orden). Suma el reto sin ningún
+  error; 3 ⭐ permiten un error. Después de cada uno, un «¿Sabías que…?».
+  Progreso `ciencias` → tema, máximo 15 ⭐. Solo datos con UNA respuesta de
+  libro (se dejaron afuera el maíz —botánicamente fruto— y la papa —es
+  tallo—); no dice que siga el programa del colegio.
+  `node herramientas/probar-ciencias.js` revisa la forma (los datos se
+  revisaron a mano) y que cada tema tenga algún «falso».
+- **Resumen para papá** (`resumen.html` + `js/resumen.js`, motor puro
+  `js/resumen-motor.js`; dic-2026; enlace al final de la portada). Lee SOLO
+  lo de ese aparato (sin servidor): los últimos 7 días del registro de
+  actividad (días que jugó, partidas, barras por día, a qué jugó, en qué se
+  equivocó), la Misión y el problema de ajedrez, las tablas que no domina
+  (`aprende:tablas`, de siempre), lo completo y lo que nunca probó.
+  «Dónde le cuesta» mira lo que JUGÓ: un nivel con 2+ partidas y la mitad o
+  más de 1 ⭐, o un juego con 3+ así (no marca un nivel probado una vez).
+  Los nombres, íconos y `data-max` salen de las tarjetas de `index.html`
+  (no hay otra lista). El primer día, sin registro, muestra lo de siempre y
+  avisa desde cuándo se anota. `node herramientas/probar-resumen.js`:
+  vacío, semana que cruza de mes, «le cuesta», dos aparatos juntados con
+  `progreso.html` y que cada tarjeta tenga su `finDePartida`.
+- Los 18 juegos y la Misión del día están completos. Si se agregan juegos nuevos, seguir el mismo
   patrón (página en `juegos/` + script en `js/` + tarjeta en index.html).

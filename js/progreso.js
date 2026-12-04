@@ -9,8 +9,10 @@ const PREFIJO = "ANA1-";
 // Preferencias de cada aparato: el silencio y lo último que se abrió ahí.
 const NO_LLEVAR = ["aprende:silencio", "aprende:recientes"];
 
-const mensajeEl = document.getElementById("mensaje-progreso");
-const salidaEl = document.getElementById("codigo-salida");
+// En Node (herramientas/probar-resumen.js) no hay página: solo se usa combinar.
+const enPagina = typeof document !== "undefined";
+const mensajeEl = enPagina ? document.getElementById("mensaje-progreso") : null;
+const salidaEl = enPagina ? document.getElementById("codigo-salida") : null;
 
 function mensaje(texto, tipo = "") {
   mensajeEl.innerHTML = texto;
@@ -164,48 +166,50 @@ function pintar() {
   salidaEl.value = codigo();
 }
 
-document.getElementById("btn-copiar").addEventListener("click", async () => {
-  salidaEl.value = codigo();
-  try {
-    await navigator.clipboard.writeText(salidaEl.value);
-    mensaje("📋 ¡Código copiado! Pégalo en un mensaje para ti y ábrelo en el otro aparato.", "exito");
-  } catch {
-    salidaEl.select();
-    mensaje("Selecciona el código de arriba y cópialo (mantén apretado → Copiar).");
-  }
-});
+if (enPagina) {
+  document.getElementById("btn-copiar").addEventListener("click", async () => {
+    salidaEl.value = codigo();
+    try {
+      await navigator.clipboard.writeText(salidaEl.value);
+      mensaje("📋 ¡Código copiado! Pégalo en un mensaje para ti y ábrelo en el otro aparato.", "exito");
+    } catch {
+      salidaEl.select();
+      mensaje("Selecciona el código de arriba y cópialo (mantén apretado → Copiar).");
+    }
+  });
 
-document.getElementById("btn-descargar").addEventListener("click", () => {
-  const archivo = new Blob([codigo()], { type: "text/plain" });
-  const enlace = document.createElement("a");
-  enlace.href = URL.createObjectURL(archivo);
-  enlace.download = `progreso-aprende-${new Date().toISOString().slice(0, 10)}.txt`;
-  enlace.click();
-  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
-  mensaje("💾 Archivo descargado. Ábrelo desde el otro aparato con «Elegir archivo».", "exito");
-});
+  document.getElementById("btn-descargar").addEventListener("click", () => {
+    const archivo = new Blob([codigo()], { type: "text/plain" });
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(archivo);
+    enlace.download = `progreso-aprende-${new Date().toISOString().slice(0, 10)}.txt`;
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+    mensaje("💾 Archivo descargado. Ábrelo desde el otro aparato con «Elegir archivo».", "exito");
+  });
 
-document.getElementById("btn-cargar").addEventListener("click", () => {
-  const texto = document.getElementById("codigo-entrada").value;
-  if (!texto.trim()) return mensaje("Primero pega el código.", "error");
-  try {
-    cargar(leerCodigo(texto));
-  } catch {
-    mensaje("Ese código no se pudo leer. Revisa que esté completo (empieza con ANA1-).", "error");
-  }
-});
+  document.getElementById("btn-cargar").addEventListener("click", () => {
+    const texto = document.getElementById("codigo-entrada").value;
+    if (!texto.trim()) return mensaje("Primero pega el código.", "error");
+    try {
+      cargar(leerCodigo(texto));
+    } catch {
+      mensaje("Ese código no se pudo leer. Revisa que esté completo (empieza con ANA1-).", "error");
+    }
+  });
 
-document.getElementById("archivo").addEventListener("change", async (e) => {
-  const archivo = e.target.files[0];
-  if (!archivo) return;
-  try {
-    cargar(leerCodigo(await archivo.text()));
-  } catch {
-    mensaje("Ese archivo no tiene un progreso válido.", "error");
-  }
-  e.target.value = "";
-});
+  document.getElementById("archivo").addEventListener("change", async (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+    try {
+      cargar(leerCodigo(await archivo.text()));
+    } catch {
+      mensaje("Ese archivo no tiene un progreso válido.", "error");
+    }
+    e.target.value = "";
+  });
 
-pintar();
+  pintar();
+}
 
 if (typeof module !== "undefined") module.exports = { combinar };

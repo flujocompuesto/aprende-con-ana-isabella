@@ -49,7 +49,20 @@ idea (o se escribe la propia) y al final queda un plan para escribir la
 tarea en el cuaderno. La primera es «Write a Tale», un cuento de animales
 en inglés. Las tareas se agregan en `js/tareas-datos.js`.
 
+## Para papá
+
+`resumen.html` (enlace al final de la portada): qué jugó esta semana, dónde
+le cuesta, en qué se equivocó, las tablas que todavía no domina, lo que va
+bien y lo que nunca probó. Lee solo lo guardado en ese aparato; para verlo
+todo junto, pasar el progreso con «Lleva tus estrellas».
+
 ## Juegos disponibles
+
+- **Ortografía** — ¿b o v?, ¿con h?, ¿ll o y?, ¿c, s o z?, mayúsculas y
+  tildes, en 3 niveles, con el truco de cada regla.
+- **Ciencias naturales** — el cuerpo, los animales, las plantas, el agua y
+  el espacio: preguntas, verdadero o falso, clasificar y ordenar, con un
+  dato curioso después de cada reto.
 
 - **Chistes y adivinanzas** — chistes cortos por categoría (también en
   inglés) para revelar tocando, con favoritos y chistes inventados por ella;

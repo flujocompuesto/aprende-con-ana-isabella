@@ -26,11 +26,12 @@ const HOSTS_LETRAS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 // sw.js nuevo y lo vuelve a instalar (los archivos se refrescan solos al
 // usarlos con internet; la lista solo dice qué se baja de una).
 // <generado por herramientas/generar-sw.js: no editar a mano>
-const VERSION = "29e4775f04";
+const VERSION = "696065e98c";
 const LETRAS_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@500;700;800&display=swap";
 const ARCHIVOS = [
   "index.html",
   "progreso.html",
+  "resumen.html",
   "juegos/ajedrez.html",
   "juegos/alcancia.html",
   "juegos/aventura-lectura.html",
@@ -87,6 +88,8 @@ const ARCHIVOS = [
   "js/portugues-unidades.js",
   "js/portugues.js",
   "js/progreso.js",
+  "js/resumen-motor.js",
+  "js/resumen.js",
   "js/robotica-motor.js",
   "js/robotica-niveles.js",
   "js/robotica.js",

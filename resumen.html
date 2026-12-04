@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para papá — Aprende con Ana Isabella</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#f0b93b" />
+  <link rel="icon" href="img/app/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/app/icono-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="Aprende" />
+</head>
+<body class="pagina-resumen">
+  <header class="hero">
+    <h1>Para papá</h1>
+    <p>Cómo le va a Ana Isabella esta semana: qué jugó, dónde le cuesta y lo que va bien.</p>
+  </header>
+
+  <main class="leccion">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+
+    <p id="aviso-registro" class="aviso-resumen"></p>
+
+    <section class="bloque-resumen">
+      <h2>Esta semana</h2>
+      <div id="cifras" class="cifras-resumen"></div>
+      <div id="barras" class="barras-semana" aria-label="Partidas de cada día"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>A qué jugó</h2>
+      <div id="jugados"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>Dónde le cuesta</h2>
+      <div id="le-cuesta"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>Tablas que todavía le cuestan</h2>
+      <div id="tablas-flojas"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>En qué se equivocó esta semana</h2>
+      <div id="equivocaciones"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>Lo que va bien</h2>
+      <div id="va-bien"></div>
+    </section>
+
+    <section class="bloque-resumen">
+      <h2>Todavía no probó</h2>
+      <div id="sin-probar"></div>
+    </section>
+
+    <p class="enlace-progreso"><a href="progreso.html">🔄 ¿Juega en otro aparato? Pasa el progreso para verlo todo junto</a></p>
+  </main>
+
+  <footer>
+    Hecho a mano por papá, para Ana Isabella.
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/resumen-motor.js"></script>
+  <script src="js/resumen.js"></script>
+</body>
+</html>

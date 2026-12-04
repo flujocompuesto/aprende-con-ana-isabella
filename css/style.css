@@ -3108,3 +3108,36 @@ footer {
 /* Las palabras y oraciones para elegir, con la letra para aprender a leer
    (en la de títulos se distinguen menos las letras). */
 .pagina-ortografia .opcion:not(.opcion-letra) { font-family: "Andika", system-ui, sans-serif; font-size: 1.25rem; }
+
+/* ====== Resumen para papá (resumen.html) ====== */
+.aviso-resumen { margin: 0 0 18px; padding: 10px 14px; background: #fff6d8; border: 2px dashed #c9a43a; border-radius: 12px; font-size: 0.95rem; }
+.bloque-resumen {
+  margin: 0 0 20px; padding: 14px 18px 16px; background: var(--tarjeta);
+  border: 2.5px solid var(--tinta); border-radius: 18px; box-shadow: 5px 5px 0 var(--tinta);
+}
+.bloque-resumen h2 { margin: 0 0 10px; font-size: 1.35rem; }
+.cifras-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.cifra { display: flex; flex-direction: column; padding: 10px 12px; border: 2px solid #d8c9ae; border-radius: 12px; background: #fffef9; }
+.cifra .valor { font-family: var(--letra-titulos); font-weight: 800; font-size: 1.6rem; line-height: 1.1; }
+.cifra .texto { font-size: 0.9rem; }
+.cifra .extra { font-size: 0.82rem; color: #6b5d4f; margin-top: 2px; }
+/* Las 7 barras de la semana (partidas de cada día). */
+.barras-semana { display: flex; justify-content: space-between; gap: 6px; margin-top: 16px; height: 130px; }
+.barra-dia { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.barra-dia .numero { font-weight: 700; font-size: 0.85rem; min-height: 1.2em; }
+.barra-dia .columna { flex: 1; width: 100%; max-width: 34px; display: flex; align-items: flex-end; background: #f3ebdc; border-radius: 8px; overflow: hidden; }
+.barra-dia .relleno { width: 100%; background: var(--color-primario); border-radius: 8px 8px 0 0; }
+.barra-dia .letra-dia { font-family: var(--letra-titulos); font-weight: 700; font-size: 0.9rem; color: #8a7a66; }
+.barra-dia.hoy .letra-dia { color: var(--tinta); text-decoration: underline; }
+.lista-resumen { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista-resumen li, .equivocacion { display: flex; align-items: center; gap: 12px; }
+.equivocacion { align-items: flex-start; margin-bottom: 12px; }
+.icono-resumen { width: 40px; height: 40px; flex-shrink: 0; }
+.chips-resumen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chips-resumen span, .chips-resumen a {
+  padding: 3px 10px; border: 2px solid var(--tinta); border-radius: 999px; background: #fffef9;
+  font-weight: 700; font-size: 0.9rem; color: var(--tinta); text-decoration: none;
+}
+.chips-resumen a { background: #dcedeb; }
+.consejo { margin: 10px 0 0; font-size: 0.92rem; color: #6b5d4f; }
+.vacio { margin: 0; color: #6b5d4f; }
