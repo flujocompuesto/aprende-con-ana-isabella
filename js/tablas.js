@@ -248,6 +248,8 @@ function comprobar() {
   } else {
     dato.caja = 0;
     dato.fallos++;
+    // Para el resumen de papá (siempre el número chico primero: 3 × 7).
+    Aprende.anotarFallos("tablas", [`${Math.min(a, b)} × ${Math.max(a, b)}`]);
   }
   datos[clave] = dato;
   guardar(datos);

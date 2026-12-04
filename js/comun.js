@@ -239,8 +239,80 @@ const Aprende = (() => {
     });
   }
 
+  // ---- Registro de actividad (lo lee el resumen para papá, resumen.html) ----
+  // "aprende:actividad" = { "AAAA-MM-DD": { abiertas: { ruta: veces },
+  //   juegos: { juego: { partidas, estrellas, bajas, niveles: { nivel:
+  //   { partidas, bajas, mejor } }, fallos: { cosa: veces } } } } }
+  // Solo las últimas 4 semanas (el código de progreso.html se copia a mano).
+  // Todo con la fecha del aparato, nunca UTC. Si algo falla acá, el juego
+  // sigue igual: por eso cada entrada va dentro de try/catch.
+
+  const CLAVE_ACTIVIDAD = "aprende:actividad";
+  const DIAS_ACTIVIDAD = 28;
+  const MAX_FALLOS = 40; // cosas distintas por juego y por día
+
+  const dosCifras = (n) => String(n).padStart(2, "0");
+  const fechaLocal = (d = new Date()) => `${d.getFullYear()}-${dosCifras(d.getMonth() + 1)}-${dosCifras(d.getDate())}`;
+
+  function conActividad(cambiar) {
+    try {
+      const todo = leer(CLAVE_ACTIVIDAD, {});
+      const actividad = todo && typeof todo === "object" ? todo : {};
+      const hoy = fechaLocal();
+      actividad[hoy] = actividad[hoy] && typeof actividad[hoy] === "object" ? actividad[hoy] : {};
+      cambiar(actividad[hoy]);
+      const limite = new Date();
+      limite.setDate(limite.getDate() - (DIAS_ACTIVIDAD - 1));
+      const desde = fechaLocal(limite);
+      for (const dia of Object.keys(actividad)) if (dia < desde) delete actividad[dia];
+      escribir(CLAVE_ACTIVIDAD, actividad);
+    } catch {
+      // El registro es un extra: nunca debe romper un juego.
+    }
+  }
+
+  function registroDe(dia, juego) {
+    dia.juegos = dia.juegos || {};
+    const r = (dia.juegos[juego] = dia.juegos[juego] || {});
+    for (const k of ["partidas", "estrellas", "bajas"]) r[k] = Number(r[k]) || 0;
+    r.niveles = r.niveles || {};
+    r.fallos = r.fallos || {};
+    return r;
+  }
+
+  // Una partida terminada (lo llama finDePartida; la Misión lo llama sola).
+  // "bajas" = partidas de 1 estrella o menos: es lo que dice "le cuesta".
+  function anotarPartida(juego, nivel, estrellas) {
+    conActividad((dia) => {
+      const r = registroDe(dia, juego);
+      const baja = estrellas <= 1 ? 1 : 0;
+      r.partidas++;
+      r.estrellas += estrellas;
+      r.bajas += baja;
+      const n = (r.niveles[nivel] = r.niveles[nivel] || {});
+      n.partidas = (Number(n.partidas) || 0) + 1;
+      n.bajas = (Number(n.bajas) || 0) + baja;
+      n.mejor = Math.max(Number(n.mejor) || 0, estrellas);
+    });
+  }
+
+  // Lo que se equivocó (una multiplicación, una palabra, una regla…), con
+  // un nombre corto que se entiende solo: "7 × 8", "rabbit", "b o v".
+  function anotarFallos(juego, cosas) {
+    const lista = (cosas || []).map(String).filter(Boolean);
+    if (!lista.length) return;
+    conActividad((dia) => {
+      const r = registroDe(dia, juego);
+      for (const cosa of lista) {
+        if (!(cosa in r.fallos) && Object.keys(r.fallos).length >= MAX_FALLOS) continue;
+        r.fallos[cosa] = (Number(r.fallos[cosa]) || 0) + 1;
+      }
+    });
+  }
+
   // Cierre común de una partida: guarda, celebra y avisa si hubo récord.
   function finDePartida(juego, nivel, estrellas) {
+    anotarPartida(juego, nivel, estrellas);
     const record = guardarEstrellas(juego, nivel, estrellas);
     if (estrellas >= 2) {
       sonido.victoria();
@@ -286,6 +358,12 @@ const Aprende = (() => {
       .sort((a, b) => b[1] - a[1])
       .slice(0, MAX_RECIENTES);
     escribir(CLAVE_RECIENTES, Object.fromEntries(ultimas));
+    // Las páginas abiertas del día (así cuentan también los chistes o un
+    // cuento que no terminó).
+    conActividad((dia) => {
+      dia.abiertas = dia.abiertas || {};
+      dia.abiertas[r] = (Number(dia.abiertas[r]) || 0) + 1;
+    });
   }
 
   // Rutas abiertas, de la más nueva a la más vieja.
@@ -335,5 +413,8 @@ const Aprende = (() => {
     actualizarCandados,
     ruta,
     recientes,
+    anotarPartida,
+    anotarFallos,
+    fechaLocal,
   };
 })();

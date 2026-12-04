@@ -59,6 +59,17 @@ function leerCodigo(texto) {
 
 const maximo = (a, b) => Math.max(Number(a) || 0, Number(b) || 0);
 
+// Junta dos objetos de contadores anidados quedándose con el mayor de cada
+// número (y con lo que tenga uno solo).
+function combinarMaximos(a, b) {
+  if (typeof a === "number" || typeof b === "number") return maximo(a, b);
+  if (!a || typeof a !== "object") return b;
+  if (!b || typeof b !== "object") return a;
+  const res = { ...a };
+  for (const [k, v] of Object.entries(b)) res[k] = k in a ? combinarMaximos(a[k], v) : v;
+  return res;
+}
+
 function combinar(clave, aqui, llega) {
   if (aqui === undefined || aqui === null) return llega;
   if (llega === undefined || llega === null) return aqui;
@@ -83,6 +94,11 @@ function combinar(clave, aqui, llega) {
       resueltos: maximo(aqui.resueltos, llega.resueltos),
       coordenadas: maximo(aqui.coordenadas, llega.coordenadas),
     };
+  }
+  if (clave === "aprende:actividad") {
+    // Registro del resumen para papá: día por día, el mayor de cada contador
+    // (cargar el mismo código dos veces no suma nada dos veces).
+    return combinarMaximos(aqui, llega);
   }
   if (clave === "aprende:mision") {
     // Misión del día ({ "AAAA-MM-DD": estrellas }): todos los días, la mejor

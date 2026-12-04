@@ -39,6 +39,7 @@
   let k = 0; // reto actual
   let aciertos = 0;
   let primerIntento = true;
+  let falladas = []; // etiquetas de los retos que no acertó al primer intento
 
   const capi = (el, cara) => {
     el.innerHTML = CapiRival.dibujo(cara, "tranquila");
@@ -155,6 +156,7 @@
   function elegir(boton, i) {
     const r = mision.retos[k];
     if (i !== r.correcta) {
+      if (primerIntento) falladas.push(r.etiqueta.replace(/^\S+\s/, ""));
       primerIntento = false;
       boton.disabled = true;
       boton.classList.add("incorrecta");
@@ -196,6 +198,9 @@
       dias[fecha] = estrellas;
       escribir(CLAVE, dias);
     }
+    // Para el resumen de papá (no suma a las estrellas de los juegos).
+    Aprende.anotarPartida("mision", "dia", estrellas);
+    Aprende.anotarFallos("mision", falladas);
     const racha = Mision.racha(dias, fecha);
     const mejor = Mision.mejorRacha(dias);
 
@@ -242,6 +247,7 @@
   function empezar() {
     k = 0;
     aciertos = 0;
+    falladas = [];
     pintarReto();
   }
 

@@ -437,6 +437,11 @@ function terminarPartida() {
   document.getElementById("fin-nivel").textContent =
     temaActual === "desafio" ? `🏆 ${tema.nombre} (${tema.es})` : `Tema: ${tema.nombre} (${tema.es})`;
   Aprende.finDePartida("ingles", temaActual, estrellas);
+  // Para el resumen de papá: las palabras que no supo (en inglés = español).
+  Aprende.anotarFallos(
+    "ingles",
+    resultados.filter((r) => !r.ok).map((r) => `${r.item.en} = ${r.item.es}`)
+  );
 
   // Repaso: todas las palabras de la partida, se pueden tocar para oírlas.
   const repaso = document.getElementById("repaso");
