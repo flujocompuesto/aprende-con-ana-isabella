@@ -169,8 +169,8 @@ main {
 
 /* Las tarjetas van por materia, como filas de sticker: ícono, nombre, de qué
    se trata y las estrellas, con una flecha a la derecha. Así la portada cabe
-   en pocas pantallas también en la tablet (con tarjetas altas medía ~4.700px
-   a 768px). auto-fill (no auto-fit) para que una materia con un solo juego
+   en pocas pantallas también en la tablet (~3.700px a 768px; con las
+   tarjetas altas de antes era bastante más). auto-fill (no auto-fit) para que una materia con un solo juego
    no estire su tarjeta: todas miden lo mismo. 1 columna en el celular, 2 en
    la tablet y la compu. */
 .juegos-hub {

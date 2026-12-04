@@ -98,7 +98,9 @@ botón de Chrome/Android o los pasos de Safari en iPad/iPhone.
   todo lo que cargan (~1 MB) más las letras de Google Fonts (solo latin y
   latin-ext). Sin internet funciona todo menos las **banderas** (imágenes de
   flagcdn.com, no se guardan) y el **ajedrez en línea** (`/api/`, nunca pasa
-  por el caché).
+  por el caché). La voz 🔊 es la del aparato: sin internet depende de cada
+  uno (no se probó). Probado sin internet en Chromium con `ana-wrangler`
+  (dic-2026); en un iPad o Android de verdad, todavía no.
 - Cloudflare redirige `/juegos/x.html` → `/juegos/x` (308): el caché guarda
   las páginas sin `.html` y una respuesta redirigida se guarda limpia (si
   no, el navegador no la acepta para abrir una página). Por eso se prueba

@@ -16,7 +16,7 @@ cada cambio en `main`). En local basta con abrir `index.html`.
 Se puede **instalar como app** en la tablet o el celular (en Chrome, «Pon a
 Capi en la pantalla de inicio» al final de la portada; en el iPad, Safari →
 Compartir → Agregar a inicio) y funciona **sin internet**, menos las
-banderas y el ajedrez en línea.
+banderas y el ajedrez en línea (la voz 🔊 depende de cada aparato).
 
 ## Estructura
 
